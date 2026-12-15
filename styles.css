@@ -380,6 +380,15 @@ h1 { font-size: 26px; font-weight: 700; letter-spacing: -.02em; }
 }
 .detail p { color: var(--muted); font-size: 14px; }
 .detail p strong { color: var(--text); font-weight: 600; }
+.detail .visit {
+  display: inline-block;
+  margin-top: 8px;
+  font-size: 13px;
+  color: var(--text);
+  text-decoration-color: var(--line);
+  text-underline-offset: 3px;
+}
+.detail .visit:hover { text-decoration-color: var(--text); }
 .detail-img {
   width: 100%; max-height: 240px;
   object-fit: cover;
@@ -423,8 +432,12 @@ h1 { font-size: 26px; font-weight: 700; letter-spacing: -.02em; }
   -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 70px);
           mask-image: linear-gradient(to bottom, transparent 0, #000 70px);
 }
-/* nas paginas internas a pintura fica no rodape com altura garantida */
-body:not([data-page="home"]) .scene { min-height: max(190px, 34vh); }
+/* nas paginas internas a pintura fica presa no fim — mesma altura da home */
+body:not([data-page="home"]) .scene {
+  flex: none;
+  margin-top: auto;
+  min-height: 190px;
+}
 
 .scene.shake { animation: shake .5s ease; }
 @keyframes shake {

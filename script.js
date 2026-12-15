@@ -85,36 +85,48 @@ const I18N = {
       },
       studies: {
         title: 'Estudos',
-        sub: 'Onde estudei e o que venho aprendendo.',
+        sub: 'Onde estudei e o que venho aprendendo — clique pra ver mais.',
         html: `
-          <div class="entry">
+          <div class="entry expandable">
             <span class="badge"><img src="assets/cin.png" alt="CIn"></span>
             <div class="entry-main">
               <div class="entry-head">
-                <span class="title"><a href="https://portal.cin.ufpe.br/" target="_blank">CIn - UFPE</a> · Inteligência Artificial</span>
+                <span class="title">CIn - UFPE</span>
                 <span class="years">cursando</span>
               </div>
-              <div class="desc">Centro de Informática da Universidade Federal de Pernambuco.</div>
+              <div class="desc">Centro de Informática — uma das principais escolas de computação da América Latina.</div>
+              <div class="detail">
+                <p>Graduação em <strong>Inteligência Artificial</strong> na Universidade Federal de Pernambuco — algoritmos, estruturas de dados, sistemas, bancos de dados e IA.</p>
+                <a class="visit" href="https://portal.cin.ufpe.br/" target="_blank">Visitar portal.cin.ufpe.br ↗</a>
+              </div>
             </div>
           </div>
-          <div class="entry">
+          <div class="entry expandable">
             <span class="badge"><img src="assets/greystone.png" alt="Greystone"></span>
             <div class="entry-main">
               <div class="entry-head">
-                <span class="title">Greystone College — Vancouver</span>
+                <span class="title">Greystone College — Vancouver, Canadá</span>
                 <span class="years">1 mês</span>
               </div>
-              <div class="desc"><strong>Technology & Cybersecurity with AI</strong> — curso durante o intercâmbio.</div>
+              <div class="desc">College privado do grupo ILSC — curso de tecnologia durante o intercâmbio.</div>
+              <div class="detail">
+                <p>Durante o intercâmbio em Vancouver, cursei <strong>Technology & Cybersecurity with AI</strong> por 1 mês — fundamentos de tecnologia e segurança aplicados à IA.</p>
+                <a class="visit" href="https://www.ilsc.com/greystone-college" target="_blank">Visitar ilsc.com/greystone-college ↗</a>
+              </div>
             </div>
           </div>
-          <div class="entry">
+          <div class="entry expandable">
             <span class="badge"><img src="assets/ilsc.png" alt="ILSC"></span>
             <div class="entry-main">
               <div class="entry-head">
-                <span class="title">ILSC Education Group — Vancouver</span>
+                <span class="title">ILSC Education Group — Vancouver, Canadá</span>
                 <span class="years">B2+</span>
               </div>
-              <div class="desc">Inglês intensivo — certificado <strong>B2+ (intermediário avançado)</strong>.</div>
+              <div class="desc">Escola de inglês — aprimoramento do idioma durante o intercâmbio.</div>
+              <div class="detail">
+                <p>Inglês intensivo em Vancouver — aprimorei minhas habilidades no idioma e saí com certificado <strong>B2+ (intermediário avançado)</strong>.</p>
+                <a class="visit" href="https://www.ilsc.com" target="_blank">Visitar ilsc.com ↗</a>
+              </div>
             </div>
           </div>`,
       },
@@ -211,36 +223,48 @@ const I18N = {
       },
       studies: {
         title: 'Studies',
-        sub: 'Where I studied and what I keep learning.',
+        sub: 'Where I studied and what I keep learning — click to see more.',
         html: `
-          <div class="entry">
+          <div class="entry expandable">
             <span class="badge"><img src="assets/cin.png" alt="CIn"></span>
             <div class="entry-main">
               <div class="entry-head">
-                <span class="title"><a href="https://portal.cin.ufpe.br/" target="_blank">CIn - UFPE</a> · Artificial Intelligence</span>
+                <span class="title">CIn - UFPE</span>
                 <span class="years">ongoing</span>
               </div>
-              <div class="desc">Informatics Center at the Federal University of Pernambuco.</div>
+              <div class="desc">Informatics Center — one of the top computing schools in Latin America.</div>
+              <div class="detail">
+                <p><strong>Artificial Intelligence</strong> undergraduate degree at the Federal University of Pernambuco — algorithms, data structures, systems, databases and AI.</p>
+                <a class="visit" href="https://portal.cin.ufpe.br/" target="_blank">Visit portal.cin.ufpe.br ↗</a>
+              </div>
             </div>
           </div>
-          <div class="entry">
+          <div class="entry expandable">
             <span class="badge"><img src="assets/greystone.png" alt="Greystone"></span>
             <div class="entry-main">
               <div class="entry-head">
-                <span class="title">Greystone College — Vancouver</span>
+                <span class="title">Greystone College — Vancouver, Canada</span>
                 <span class="years">1 month</span>
               </div>
-              <div class="desc"><strong>Technology & Cybersecurity with AI</strong> — exchange program course.</div>
+              <div class="desc">Private college of the ILSC group — tech course during the exchange.</div>
+              <div class="detail">
+                <p>During my exchange in Vancouver, I took the <strong>Technology & Cybersecurity with AI</strong> course for 1 month — tech and security fundamentals applied to AI.</p>
+                <a class="visit" href="https://www.ilsc.com/greystone-college" target="_blank">Visit ilsc.com/greystone-college ↗</a>
+              </div>
             </div>
           </div>
-          <div class="entry">
+          <div class="entry expandable">
             <span class="badge"><img src="assets/ilsc.png" alt="ILSC"></span>
             <div class="entry-main">
               <div class="entry-head">
-                <span class="title">ILSC Education Group — Vancouver</span>
+                <span class="title">ILSC Education Group — Vancouver, Canada</span>
                 <span class="years">B2+</span>
               </div>
-              <div class="desc">Intensive English — <strong>B2+ (upper-intermediate)</strong> certificate.</div>
+              <div class="desc">English school — language improvement during the exchange.</div>
+              <div class="detail">
+                <p>Intensive English in Vancouver — improved my language skills and graduated with a <strong>B2+ (upper-intermediate)</strong> certificate.</p>
+                <a class="visit" href="https://www.ilsc.com" target="_blank">Visit ilsc.com ↗</a>
+              </div>
             </div>
           </div>`,
       },
@@ -459,16 +483,17 @@ const scene = document.getElementById('scene');
 const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 if (scene) {
-  // altura do rodape: na home ela e medida; nas outras paginas fica fixa igual
+  // altura do rodape: na home mede o conteudo; nas outras paginas fica fixa igual
   if (PAGE === 'home') {
-    const saveH = () => sessionStorage.setItem('scene-h', scene.offsetHeight);
+    const saveH = () => sessionStorage.setItem(
+      'home-page-h', document.querySelector('.page').offsetHeight);
     saveH();
     addEventListener('resize', saveH);
   } else {
-    scene.style.flex = 'none';
     const fitScene = () => {
-      const h = +sessionStorage.getItem('scene-h');
-      scene.style.height = Math.max(190, h || Math.round(innerHeight * .34)) + 'px';
+      const pageH = +sessionStorage.getItem('home-page-h')
+        || Math.round(innerHeight * .66);
+      scene.style.height = Math.max(190, innerHeight - pageH) + 'px';
     };
     fitScene();
     addEventListener('resize', fitScene);
