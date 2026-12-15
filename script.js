@@ -7,19 +7,16 @@ const I18N = {
   pt: {
     rain: 'chuva',
     snowLabel: 'neve',
-    role: 'Engenheiro de Software',
-    loc: 'São Paulo, Brasil',
+    role: 'Estudante',
+    loc: 'Recife, Brasil',
     bio: `
-      <p>Todos os dias eu tento virar uma versão melhor de mim — mais ambicioso e mais humilde,
-      cercado de gente boa que sabe mais do que eu.</p>
-      <p>Hoje sou engenheiro de software na <a href="#">Empresa X</a>, onde <strong>construí
-      sistemas que processam milhões de eventos por dia</strong>. Antes disso, passei um ano em
-      <strong>Vancouver</strong>, onde estudei, aprendi inglês na marra e descobri que até a
-      chuva pode ser bonita.</p>`,
+      <p>Sempre estou buscando me tornar a melhor versão de mim mesmo e buscando me inserir no mercado com o intuito de aprender e me desafiar cada vez mais.</p>
+      <p>Hoje sou estudante de Inteligência Artificial no <a href="https://portal.cin.ufpe.br/">CIn - UFPE</a>, onde <strong>posso inovar com soluções para o mercado e me conectar com pessoas boas todos os dias.</strong>. Antes disso, passei cinco meses em
+      <strong>Vancouver</strong>, onde estudei, aprendi inglês na marra e pude coonhecer uma das cidades que mais acolhem empresas de tecnologia do mundo.</p>`,
     social: `
       <a href="https://github.com/PedroOhashi" target="_blank">GitHub</a><span>·</span>
-      <a href="#" target="_blank">LinkedIn</a><span>·</span>
-      <a href="mailto:seu@email.com">email</a>`,
+      <a href="linkedin.com/in/pedro-ohashi-681938328" target="_blank">LinkedIn</a><span>·</span>
+      <a href="mailto:ohashipedro30@gmail.com">email</a>`,
     tabs: [
       { key: 'work',     label: 'Trabalho', hint: 'T', href: 'work.html' },
       { key: 'projects', label: 'Projetos', hint: 'P', href: 'projects.html' },
