@@ -6,9 +6,9 @@
   --bg: #f7f6f2;
   --text: #1a1a1a;
   --muted: #75726c;
-  --accent: #2b6777;
+  --accent: #2e684f;
   --line: #e3e1da;
-  --sel: #cfe3e8;
+  --sel: #cfe8d8;
   --caption-on-scene: #ffffff;
 
   /* ceu e agua */
@@ -16,13 +16,13 @@
   --sky-mid: #d8e5e8;
   --water: #7d99a8;
 
-  /* montanhas */
-  --peak-base: #8ba1b4;
-  --peak-sh: #6b8296;
+  /* montanhas: floresta verde, neve so nos picos */
+  --peak-base: #4a6b58;
+  --peak-sh: #3a5747;
   --snow: #f3f7f8;
   --snow-sh: #d6e2e9;
-  --forest-far: #5c7a70;
-  --forest-near: #3e5a50;
+  --forest-far: #3d5a4a;
+  --forest-near: #2b4235;
 
   /* detalhes */
   --cloud: #f0f4f5;
@@ -54,12 +54,12 @@ body.raining, body.snowing {
   --bg: #ecefee;
   --sky-top: #8fa9b8;
   --sky-mid: #b9c6c9;
-  --peak-base: #7b8fa0;
-  --peak-sh: #617586;
+  --peak-base: #3f5f4e;
+  --peak-sh: #33493d;
   --snow: #e6ecef;
   --snow-sh: #c3d0d8;
-  --forest-far: #51695f;
-  --forest-near: #374e46;
+  --forest-far: #35503f;
+  --forest-near: #273d32;
   --water: #6f8a99;
   --cloud: #d4dcdd;
   --refl: #a9bfc8;
@@ -78,12 +78,12 @@ html.dusk {
   --sky-mid: #f0b98a;
   --water: #a97f86;
 
-  --peak-base: #7a6a7e;
-  --peak-sh: #5d5064;
+  --peak-base: #565b48;
+  --peak-sh: #44483a;
   --snow: #f7e3d4;
   --snow-sh: #d9b8a8;
-  --forest-far: #4a4a56;
-  --forest-near: #33333f;
+  --forest-far: #3e4438;
+  --forest-near: #2e332a;
 
   --cloud: #e8a88f;
   --refl: #cf9a92;
@@ -115,7 +115,7 @@ html.dark {
   --bg: #10161b;
   --text: #e8e6e1;
   --muted: #8a8d90;
-  --accent: #7fb4c4;
+  --accent: #9ecfb4;
   --line: #2a3138;
   --sel: #1e3a45;
   --caption-on-scene: #e8e6e1;
@@ -124,12 +124,12 @@ html.dark {
   --sky-mid: #12222f;
   --water: #0b1824;
 
-  --peak-base: #26394a;
-  --peak-sh: #1a2a38;
+  --peak-base: #1c2a22;
+  --peak-sh: #152019;
   --snow: #aebfcd;
   --snow-sh: #7e95a8;
-  --forest-far: #13222c;
-  --forest-near: #0d1820;
+  --forest-far: #121e18;
+  --forest-near: #0d1712;
 
   --cloud: #1b2b38;
   --refl: #1d3040;
@@ -433,6 +433,30 @@ body.raining .ripples { opacity: 1; }
   width: 100%; height: 100%;
   pointer-events: none;
 }
+
+/* pill "clique aqui" flutuando sobre os picos */
+.click-hint {
+  position: absolute;
+  left: 50%; top: 24%;
+  transform: translateX(-50%);
+  background: rgba(14, 22, 18, .82);
+  color: #eef4ee;
+  font-size: 12px;
+  padding: 6px 14px;
+  border-radius: 20px;
+  display: flex; align-items: center; gap: 6px;
+  pointer-events: none;
+  z-index: 6;
+  animation: hint-bob 2.8s ease-in-out infinite;
+  transition: opacity .7s ease;
+  backdrop-filter: blur(4px);
+  box-shadow: 0 4px 16px rgba(10, 20, 15, .3);
+}
+@keyframes hint-bob {
+  0%, 100% { transform: translate(-50%, 0); }
+  50%      { transform: translate(-50%, -6px); }
+}
+.click-hint.gone { opacity: 0; }
 
 /* legenda sobre a pintura */
 .scene-caption {
