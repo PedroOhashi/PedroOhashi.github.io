@@ -379,6 +379,7 @@ h1 { font-size: 26px; font-weight: 700; letter-spacing: -.02em; }
   margin-top: 10px;
 }
 .detail p { color: var(--muted); font-size: 14px; }
+.detail p + p { margin-top: 8px; }
 .detail p strong { color: var(--text); font-weight: 600; }
 .detail .visit {
   display: inline-block;
@@ -419,8 +420,9 @@ h1 { font-size: 26px; font-weight: 700; letter-spacing: -.02em; }
 /* ── pintura vancouver (rodape full-bleed) ── */
 .scene {
   position: relative;
-  flex: 1;
-  min-height: 190px;
+  flex: none;
+  margin-top: auto;
+  height: clamp(160px, 25vh, 240px);
   overflow: hidden;
   background: linear-gradient(to bottom,
     var(--sky-top) 0%,
@@ -433,11 +435,6 @@ h1 { font-size: 26px; font-weight: 700; letter-spacing: -.02em; }
           mask-image: linear-gradient(to bottom, transparent 0, #000 70px);
 }
 /* nas paginas internas a pintura fica presa no fim — mesma altura da home */
-body:not([data-page="home"]) .scene {
-  flex: none;
-  margin-top: auto;
-  min-height: 190px;
-}
 
 .scene.shake { animation: shake .5s ease; }
 @keyframes shake {

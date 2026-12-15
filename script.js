@@ -97,6 +97,7 @@ const I18N = {
               <div class="desc">Centro de Informática — uma das principais escolas de computação da América Latina.</div>
               <div class="detail">
                 <p>Graduação em <strong>Inteligência Artificial</strong> na Universidade Federal de Pernambuco — algoritmos, estruturas de dados, sistemas, bancos de dados e IA.</p>
+                <p>Estou sempre buscando novas oportunidades de me mostrar e de criar projetos novos, pra alcançar lugares inimagináveis e conquistar coisas que sempre sonhei.</p>
                 <a class="visit" href="https://portal.cin.ufpe.br/" target="_blank">Visitar portal.cin.ufpe.br ↗</a>
               </div>
             </div>
@@ -106,11 +107,12 @@ const I18N = {
             <div class="entry-main">
               <div class="entry-head">
                 <span class="title">Greystone College — Vancouver, Canadá</span>
-                <span class="years">1 mês</span>
+                <span class="years">mar — abr 2026</span>
               </div>
-              <div class="desc">College privado do grupo ILSC — curso de tecnologia durante o intercâmbio.</div>
+              <div class="desc"><strong>Technology & Cybersecurity with AI</strong> — college do grupo ILSC durante o intercâmbio.</div>
               <div class="detail">
-                <p>Durante o intercâmbio em Vancouver, cursei <strong>Technology & Cybersecurity with AI</strong> por 1 mês — fundamentos de tecnologia e segurança aplicados à IA.</p>
+                <p>Pude sentir de perto a experiência de grandes empresas de tecnologia em Vancouver — fizemos uma visita à <strong>Microsoft</strong> e conversamos com profissionais de Pernambuco que trabalham hoje em Vancouver e Seattle.</p>
+                <p>Ali identifiquei o que uma empresa realmente busca em <strong>soft e hard skills</strong>.</p>
                 <a class="visit" href="https://www.ilsc.com/greystone-college" target="_blank">Visitar ilsc.com/greystone-college ↗</a>
               </div>
             </div>
@@ -120,11 +122,11 @@ const I18N = {
             <div class="entry-main">
               <div class="entry-head">
                 <span class="title">ILSC Education Group — Vancouver, Canadá</span>
-                <span class="years">B2+</span>
+                <span class="years">dez 2025 — abr 2026</span>
               </div>
-              <div class="desc">Escola de inglês — aprimoramento do idioma durante o intercâmbio.</div>
+              <div class="desc">Escola de inglês — certificado <strong>B2+ (intermediário avançado)</strong>.</div>
               <div class="detail">
-                <p>Inglês intensivo em Vancouver — aprimorei minhas habilidades no idioma e saí com certificado <strong>B2+ (intermediário avançado)</strong>.</p>
+                <p>Pude aprender bastante com pessoas de vários lugares do mundo e me colocar em situações de aprendizado não apenas da língua inglesa, mas também de <strong>soft skills</strong> — desenvolvidas fazendo amigos de todos os cantos do planeta.</p>
                 <a class="visit" href="https://www.ilsc.com" target="_blank">Visitar ilsc.com ↗</a>
               </div>
             </div>
@@ -235,6 +237,7 @@ const I18N = {
               <div class="desc">Informatics Center — one of the top computing schools in Latin America.</div>
               <div class="detail">
                 <p><strong>Artificial Intelligence</strong> undergraduate degree at the Federal University of Pernambuco — algorithms, data structures, systems, databases and AI.</p>
+                <p>I'm always seeking new opportunities to put myself out there and build new projects — to reach unimaginable places and conquer what I've always dreamed of.</p>
                 <a class="visit" href="https://portal.cin.ufpe.br/" target="_blank">Visit portal.cin.ufpe.br ↗</a>
               </div>
             </div>
@@ -244,11 +247,12 @@ const I18N = {
             <div class="entry-main">
               <div class="entry-head">
                 <span class="title">Greystone College — Vancouver, Canada</span>
-                <span class="years">1 month</span>
+                <span class="years">Mar — Apr 2026</span>
               </div>
-              <div class="desc">Private college of the ILSC group — tech course during the exchange.</div>
+              <div class="desc"><strong>Technology & Cybersecurity with AI</strong> — ILSC group college during the exchange.</div>
               <div class="detail">
-                <p>During my exchange in Vancouver, I took the <strong>Technology & Cybersecurity with AI</strong> course for 1 month — tech and security fundamentals applied to AI.</p>
+                <p>I got a close look at big tech companies in Vancouver — we visited <strong>Microsoft</strong> and talked with professionals from Pernambuco now working in Vancouver and Seattle.</p>
+                <p>That's where I identified what a company really looks for in <strong>soft and hard skills</strong>.</p>
                 <a class="visit" href="https://www.ilsc.com/greystone-college" target="_blank">Visit ilsc.com/greystone-college ↗</a>
               </div>
             </div>
@@ -258,11 +262,11 @@ const I18N = {
             <div class="entry-main">
               <div class="entry-head">
                 <span class="title">ILSC Education Group — Vancouver, Canada</span>
-                <span class="years">B2+</span>
+                <span class="years">Dec 2025 — Apr 2026</span>
               </div>
-              <div class="desc">English school — language improvement during the exchange.</div>
+              <div class="desc">English school — <strong>B2+ (upper-intermediate)</strong> certificate.</div>
               <div class="detail">
-                <p>Intensive English in Vancouver — improved my language skills and graduated with a <strong>B2+ (upper-intermediate)</strong> certificate.</p>
+                <p>I learned a lot with people from all over the world and put myself in learning situations beyond just English — <strong>soft skills</strong> too, developed by making friends from every corner of the planet.</p>
                 <a class="visit" href="https://www.ilsc.com" target="_blank">Visit ilsc.com ↗</a>
               </div>
             </div>
@@ -483,22 +487,6 @@ const scene = document.getElementById('scene');
 const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 if (scene) {
-  // altura do rodape: na home mede o conteudo; nas outras paginas fica fixa igual
-  if (PAGE === 'home') {
-    const saveH = () => sessionStorage.setItem(
-      'home-page-h', document.querySelector('.page').offsetHeight);
-    saveH();
-    addEventListener('resize', saveH);
-  } else {
-    const fitScene = () => {
-      const pageH = +sessionStorage.getItem('home-page-h')
-        || Math.round(innerHeight * .66);
-      scene.style.height = Math.max(190, innerHeight - pageH) + 'px';
-    };
-    fitScene();
-    addEventListener('resize', fitScene);
-  }
-
   // parallax
   const layers = scene.querySelectorAll('.layer');
   if (!reduced) {
