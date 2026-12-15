@@ -41,6 +41,7 @@
   --climber: #c4452f;
   --plane-c: #37505f;
   --boat: #2e4450;
+  --swirl: rgba(255,255,255,.5);
   --rain-color: 110, 140, 160;
 }
 
@@ -92,6 +93,7 @@ html.dusk {
   --climber: #e06a4a;
   --plane-c: #4a3c50;
   --boat: #3a3244;
+  --swirl: rgba(247,217,184,.55);
   --rain-color: 140, 120, 130;
 }
 html.dusk body.raining, html.dusk body.snowing {
@@ -134,6 +136,7 @@ html.dark {
   --climber: #e06a4a;
   --plane-c: #0e1a24;
   --boat: #050b10;
+  --swirl: rgba(207,224,232,.6);
   --rain-color: 170, 195, 215;
 }
 html.dark body.raining, html.dark body.snowing {
@@ -350,6 +353,15 @@ h1 { font-size: 26px; font-weight: 700; letter-spacing: -.02em; }
 .climber  { fill: var(--climber); transition: fill .8s ease; }
 .plane-part { fill: var(--plane-c); transition: fill .8s ease; }
 .boat-parts * { fill: var(--boat); transition: fill .8s ease; }
+.swirls path { stroke: var(--swirl); transition: stroke .8s ease; }
+.boat-label {
+  font-size: 8.5px; font-style: italic;
+  letter-spacing: .08em;
+  fill: var(--caption-on-scene);
+  opacity: .85;
+  paint-order: stroke;
+  stroke: rgba(10,20,28,.3); stroke-width: 2px;
+}
 
 /* hidroaviao cruzando o ceu */
 .plane {

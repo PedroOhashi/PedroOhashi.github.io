@@ -40,6 +40,10 @@
       <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" result="n"/>
       <feColorMatrix in="n" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 0.05 0"/>
     </filter>
+    <filter id="brush" x="0" y="0" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.004 0.22" numOctaves="4" seed="11" result="n"/>
+      <feColorMatrix in="n" type="matrix" values="0 0 0 0 0.55  0 0 0 0 0.62  0 0 0 0 0.68  0 0 0 0.07 0"/>
+    </filter>
   </defs>
 </svg>
 
@@ -104,6 +108,16 @@
       <!-- sol baixo (entardecer) -->
       <circle class="sun-halo" cx="500" cy="252" r="52"/>
       <circle class="sun" cx="500" cy="252" r="30"/>
+      <!-- redemoinhos de pincel no ceu (estilo van gogh) -->
+      <g class="swirls" filter="url(#paint-soft)" fill="none" stroke-linecap="round">
+        <path d="M1022 62 a68 40 0 0 1 136 8"   stroke-width="7" opacity=".9"/>
+        <path d="M1038 88 a42 26 0 0 0 84 -4"   stroke-width="5" opacity=".7"/>
+        <path d="M1056 46 a34 24 0 0 1 58 -18"  stroke-width="5" opacity=".6"/>
+        <path d="M420 52 a58 34 0 0 1 116 10"   stroke-width="6" opacity=".8"/>
+        <path d="M436 76 a34 20 0 0 0 68 -6"    stroke-width="4.5" opacity=".6"/>
+        <path d="M120 160 Q420 108 760 146 T1420 130" stroke-width="6" opacity=".55"/>
+        <path d="M60 190 Q480 150 900 182 T1400 168"   stroke-width="4.5" opacity=".4"/>
+      </g>
       <!-- lua + estrelas (noite) -->
       <circle class="moon" cx="1090" cy="70" r="22"/>
       <circle class="moon-halo" cx="1090" cy="70" r="34"/>
@@ -177,12 +191,6 @@
   <div class="layer" data-depth="24">
     <svg viewBox="0 0 1440 480" preserveAspectRatio="xMidYMax slice">
       <rect class="water-l" x="-40" y="352" width="1560" height="128"/>
-      <!-- reflexos dos picos nevados -->
-      <g filter="url(#paint-soft)">
-        <path class="refl" d="M600 360 L640 400 L680 360 L700 370 L640 420 L580 370 Z"/>
-        <path class="refl" d="M440 365 L470 395 L505 365 L520 375 L470 415 L425 375 Z"/>
-        <path class="refl" d="M790 365 L820 395 L855 365 L868 374 L820 412 L776 374 Z"/>
-      </g>
       <!-- caminho do sol na agua (entardecer) -->
       <g class="sunpath">
         <line x1="450" y1="378" x2="550" y2="378"/>
@@ -218,6 +226,7 @@
       </g>
       <!-- seabus: a balsa de vancouver -->
       <g class="seabus">
+        <text class="boat-label" x="-2" y="394">SeaBus</text>
         <g class="boat-parts">
           <path d="M0 412 L6 405 L40 405 L46 412 Z"/>
           <rect x="10" y="398" width="24" height="7" rx="1.5"/>
@@ -246,7 +255,8 @@
         <path class="forest-n" d="M60 452 L74 420 L88 452 Z"/>
         <path class="forest-n" d="M20 458 L34 428 L48 458 Z"/>
       </g>
-      <!-- textura de tela por cima de tudo -->
+      <!-- pinceladas direcionais + textura de tela por cima de tudo -->
+      <rect width="1440" height="480" filter="url(#brush)"/>
       <rect width="1440" height="480" filter="url(#grain)"/>
     </svg>
   </div>
