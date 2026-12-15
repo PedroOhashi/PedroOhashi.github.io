@@ -178,7 +178,7 @@ body {
   width: 100%;
   margin: 0 auto;
   padding: 44px 28px 24px;
-  flex: 1;
+  flex: 0 0 auto;
 }
 
 /* ── barra superior ── */
@@ -234,7 +234,7 @@ h1 { font-size: 26px; font-weight: 700; letter-spacing: -.02em; }
 
 .mural {
   position: relative;
-  width: 270px; height: 355px;
+  width: 270px; height: 370px;
   flex: none;
   margin-top: 4px;
 }
@@ -271,10 +271,10 @@ h1 { font-size: 26px; font-weight: 700; letter-spacing: -.02em; }
   z-index: 3;
 }
 .p1 { left: 8px;   top: 0;    transform: rotate(-5deg); }
-.p2 { right: 8px;  top: 50px;  transform: rotate(4.5deg); }
-.p3 { left: 20px;  top: 104px; transform: rotate(-4deg); }
-.p4 { right: 10px; top: 160px; transform: rotate(3.5deg); }
-.p5 { left: 40px;  top: 216px; transform: rotate(-3deg); }
+.p2 { right: 8px;  top: 56px;  transform: rotate(4.5deg); }
+.p3 { left: 20px;  top: 114px; transform: rotate(-4deg); }
+.p4 { right: 10px; top: 172px; transform: rotate(3.5deg); }
+.p5 { left: 40px;  top: 232px; transform: rotate(-3deg); }
 .bio p + p { margin-top: 14px; }
 .bio strong { font-weight: 600; }
 .bio a { color: var(--text); text-decoration-color: var(--line); text-underline-offset: 3px; }
@@ -335,7 +335,8 @@ h1 { font-size: 26px; font-weight: 700; letter-spacing: -.02em; }
 /* ── pintura vancouver (rodape full-bleed) ── */
 .scene {
   position: relative;
-  height: clamp(240px, 32vh, 380px);
+  flex: 1;
+  min-height: 190px;
   overflow: hidden;
   background: linear-gradient(to bottom,
     var(--sky-top) 0%,
@@ -437,7 +438,7 @@ body.raining .ripples { opacity: 1; }
 /* pill "clique aqui" flutuando sobre os picos */
 .click-hint {
   position: absolute;
-  left: 50%; top: 42%;
+  left: 50%; top: 50%;
   transform: translateX(-50%);
   background: rgba(14, 22, 18, .82);
   color: #eef4ee;
@@ -486,7 +487,6 @@ body.raining #rain, body.snowing #rain { opacity: 1; }
   .page { padding-top: 36px; }
   .topbar { margin-bottom: 36px; }
   h1 { font-size: 22px; }
-  .scene { height: 220px; }
   .bio-row { flex-direction: column; gap: 30px; }
   .mural { margin: 0 auto; }
 }
@@ -497,8 +497,7 @@ body.raining #rain, body.snowing #rain { opacity: 1; }
   .topbar { margin-bottom: 26px; }
   .role { margin-bottom: 18px; }
   .social { margin-bottom: 22px; }
-  .mural { transform: scale(.82); transform-origin: top right; margin-bottom: -64px; }
-  .scene { height: 200px; }
+  .mural { transform: scale(.85); transform-origin: top right; margin-bottom: -56px; }
 }
 @media (prefers-reduced-motion: reduce) {
   .plane, .seabus { animation: none; }
