@@ -186,7 +186,7 @@ body {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  margin-bottom: 72px;
+  margin-bottom: 44px;
   font-size: 13px;
 }
 .brand {
@@ -222,19 +222,19 @@ html.dark #btn-theme svg { transform: rotate(180deg); }
   border: 2px solid var(--line);
 }
 h1 { font-size: 26px; font-weight: 700; letter-spacing: -.02em; }
-.role { color: var(--muted); margin-bottom: 34px; }
+.role { color: var(--muted); margin-bottom: 26px; }
 .role .sep { margin: 0 8px; color: var(--line); }
 
 /* bio + mural de fotos lado a lado */
 .bio-row {
-  display: flex; gap: 42px; align-items: flex-start;
-  margin-bottom: 26px;
+  display: flex; gap: 36px; align-items: flex-start;
+  margin-bottom: 18px;
 }
 .bio { flex: 1; min-width: 0; }
 
 .mural {
   position: relative;
-  width: 220px; height: 350px;
+  width: 220px; height: 326px;
   flex: none;
   margin-top: 4px;
 }
@@ -271,15 +271,15 @@ h1 { font-size: 26px; font-weight: 700; letter-spacing: -.02em; }
   z-index: 3;
 }
 .p1 { left: 8px;   top: 0;    transform: rotate(-5deg); }
-.p2 { right: 8px;  top: 56px;  transform: rotate(4.5deg); }
-.p3 { left: 14px;  top: 118px; transform: rotate(-4deg); }
-.p4 { right: 12px; top: 176px; transform: rotate(3.5deg); }
-.p5 { left: 24px;  top: 236px; transform: rotate(-3deg); }
+.p2 { right: 8px;  top: 52px;  transform: rotate(4.5deg); }
+.p3 { left: 14px;  top: 104px; transform: rotate(-4deg); }
+.p4 { right: 12px; top: 156px; transform: rotate(3.5deg); }
+.p5 { left: 24px;  top: 208px; transform: rotate(-3deg); }
 .bio p + p { margin-top: 14px; }
 .bio strong { font-weight: 600; }
 .bio a { color: var(--text); text-decoration-color: var(--line); text-underline-offset: 3px; }
 .bio a:hover { text-decoration-color: var(--text); }
-.social { margin-bottom: 64px; }
+.social { margin-bottom: 34px; }
 .social a {
   color: var(--text); text-decoration: none;
   border-bottom: 1px solid var(--line);
@@ -335,7 +335,7 @@ h1 { font-size: 26px; font-weight: 700; letter-spacing: -.02em; }
 /* ── pintura vancouver (rodape full-bleed) ── */
 .scene {
   position: relative;
-  height: clamp(300px, 44vh, 460px);
+  height: clamp(230px, 33vh, 380px);
   overflow: hidden;
   background: linear-gradient(to bottom,
     var(--sky-top) 0%,
@@ -484,11 +484,22 @@ body.raining #rain, body.snowing #rain { opacity: 1; }
 
 @media (max-width: 560px) {
   .page { padding-top: 36px; }
-  .topbar { margin-bottom: 52px; }
+  .topbar { margin-bottom: 36px; }
   h1 { font-size: 22px; }
-  .scene { height: 280px; }
+  .scene { height: 240px; }
   .bio-row { flex-direction: column; gap: 30px; }
   .mural { margin: 0 auto; }
+}
+
+/* telas baixas: aperta tudo pra caber num frame so */
+@media (max-height: 840px) {
+  .page { padding-bottom: 12px; }
+  .page { padding-top: 32px; }
+  .topbar { margin-bottom: 28px; }
+  .role { margin-bottom: 20px; }
+  .social { margin-bottom: 24px; }
+  .mural { transform: scale(.82); transform-origin: top right; margin-bottom: -56px; }
+  .scene { height: 200px; }
 }
 @media (prefers-reduced-motion: reduce) {
   .plane, .seabus { animation: none; }
