@@ -1,6 +1,6 @@
 /* ============================================================
-   TEMA — cores do site e da pintura.
-   Claro = montanhas de dia · Escuro = montanhas de noite
+   TEMAS — claro = dia · dusk = entardecer · dark = noite
+   Todas as cores do site e da pintura vivem aqui.
    ============================================================ */
 :root {
   --bg: #f7f6f2;
@@ -10,6 +10,7 @@
   --line: #e3e1da;
   --sel: #cfe3e8;
   --caption-on-scene: #ffffff;
+  --ticket-bg: #fbfaf7;
 
   /* ceu e agua */
   --sky-top: #a9c8d9;
@@ -34,13 +35,17 @@
   --moon-halo: transparent;
   --stars: transparent;
   --moonpath: transparent;
+  --sun: transparent;
+  --sun-halo: transparent;
+  --sunpath: transparent;
   --climber: #c4452f;
   --plane-c: #37505f;
+  --boat: #2e4450;
   --rain-color: 110, 140, 160;
 }
 
-/* chuva de dia */
-body.raining {
+/* chuva ou neve de dia */
+body.raining, body.snowing {
   --bg: #ecefee;
   --sky-top: #8fa9b8;
   --sky-mid: #b9c6c9;
@@ -55,6 +60,46 @@ body.raining {
   --refl: #a9bfc8;
 }
 
+/* entardecer — paleta quente, sol baixo */
+html.dusk {
+  --bg: #f6efe4;
+  --text: #241d18;
+  --muted: #8a7a6c;
+  --accent: #c96f4a;
+  --line: #e5d6c4;
+  --sel: #f0d9c0;
+  --ticket-bg: #fdf8ee;
+
+  --sky-top: #c98890;
+  --sky-mid: #f0b98a;
+  --water: #a97f86;
+
+  --peak-base: #7a6a7e;
+  --peak-sh: #5d5064;
+  --snow: #f7e3d4;
+  --snow-sh: #d9b8a8;
+  --forest-far: #4a4a56;
+  --forest-near: #33333f;
+
+  --cloud: #e8a88f;
+  --refl: #cf9a92;
+  --dock-wood: #54483c;
+  --dock-roof: #5c6b4e;
+  --win: #f0c46e;
+  --sun: #f5c86e;
+  --sun-halo: rgba(245, 200, 110, .18);
+  --sunpath: #f5c86e;
+  --climber: #e06a4a;
+  --plane-c: #4a3c50;
+  --boat: #3a3244;
+  --rain-color: 140, 120, 130;
+}
+html.dusk body.raining, html.dusk body.snowing {
+  --sky-top: #a57684;
+  --sky-mid: #c79a86;
+  --water: #8a6d78;
+}
+
 /* noite */
 html.dark {
   --bg: #10161b;
@@ -64,6 +109,7 @@ html.dark {
   --line: #2a3138;
   --sel: #1e3a45;
   --caption-on-scene: #e8e6e1;
+  --ticket-bg: #18222a;
 
   --sky-top: #0a1420;
   --sky-mid: #12222f;
@@ -87,11 +133,10 @@ html.dark {
   --moonpath: #d8cfb0;
   --climber: #e06a4a;
   --plane-c: #0e1a24;
+  --boat: #050b10;
   --rain-color: 170, 195, 215;
 }
-
-/* noite + chuva */
-html.dark body.raining {
+html.dark body.raining, html.dark body.snowing {
   --bg: #0d1318;
   --sky-top: #08101a;
   --sky-mid: #0e1c28;
@@ -156,13 +201,46 @@ html.dark #btn-theme svg { transform: rotate(180deg); }
 h1 { font-size: 26px; font-weight: 700; letter-spacing: -.02em; }
 .role { color: var(--muted); margin-bottom: 28px; }
 .role .sep { margin: 0 8px; color: var(--line); }
+
+/* linha vancouver + boarding pass escondido */
 .chapter {
+  position: relative;
   color: var(--accent);
   font-size: 14px;
   margin-bottom: 28px;
-  display: flex; align-items: center; gap: 8px;
+  display: inline-flex; align-items: center; gap: 8px;
+  cursor: default;
 }
 .chapter svg { flex: none; }
+.boarding {
+  position: absolute; left: -6px; bottom: calc(100% + 10px);
+  background: var(--ticket-bg);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 9px 14px;
+  font-size: 12px; line-height: 1.5;
+  color: var(--text);
+  white-space: nowrap;
+  opacity: 0; transform: translateY(4px);
+  transition: opacity .25s ease, transform .25s ease;
+  pointer-events: none;
+  box-shadow: 0 6px 24px rgba(0,0,0,.08);
+  z-index: 10;
+}
+.boarding .route {
+  font-weight: 700; letter-spacing: .04em;
+  display: flex; align-items: center; gap: 8px;
+}
+.boarding .route .plane-ic { color: var(--accent); }
+.boarding .meta { color: var(--muted); font-size: 11px; margin-top: 2px; }
+.boarding::after { /* perfuração de bilhete */
+  content: '';
+  position: absolute; left: 8px; right: 8px; top: 30px;
+  border-top: 1px dashed var(--line);
+}
+.boarding .meta { padding-top: 6px; }
+.chapter:hover .boarding { opacity: 1; transform: none; }
+
 .bio { margin-bottom: 26px; max-width: 560px; }
 .bio p + p { margin-top: 14px; }
 .bio strong { font-weight: 600; }
@@ -226,7 +304,6 @@ h1 { font-size: 26px; font-weight: 700; letter-spacing: -.02em; }
   position: relative;
   height: clamp(300px, 44vh, 460px);
   overflow: hidden;
-  cursor: crosshair;
   background: linear-gradient(to bottom,
     var(--sky-top) 0%,
     var(--sky-mid) 52%,
@@ -250,7 +327,6 @@ h1 { font-size: 26px; font-weight: 700; letter-spacing: -.02em; }
 .layer svg { width: 100%; height: 100%; display: block; }
 
 /* cores da pintura (mudam com o tema) */
-.sky-hi   { fill: var(--sky-mid); }
 .cloud    { fill: var(--cloud); opacity: .9; transition: fill .8s ease; }
 .peak     { fill: var(--peak-base); transition: fill .8s ease; }
 .peak-sh  { fill: var(--peak-sh);   transition: fill .8s ease; }
@@ -268,10 +344,14 @@ h1 { font-size: 26px; font-weight: 700; letter-spacing: -.02em; }
 .moon-halo{ fill: var(--moon-halo); transition: fill .8s ease; }
 .stars circle { fill: var(--stars); transition: fill .8s ease; }
 .moonpath line { stroke: var(--moonpath); stroke-width: 1.6; opacity: .35; }
+.sun      { fill: var(--sun); transition: fill .8s ease; }
+.sun-halo { fill: var(--sun-halo); transition: fill .8s ease; }
+.sunpath line { stroke: var(--sunpath); stroke-width: 1.6; opacity: .4; }
 .climber  { fill: var(--climber); transition: fill .8s ease; }
 .plane-part { fill: var(--plane-c); transition: fill .8s ease; }
+.boat-parts * { fill: var(--boat); transition: fill .8s ease; }
 
-/* hidroaviao */
+/* hidroaviao cruzando o ceu */
 .plane {
   position: absolute; top: 16%; left: 0;
   animation: fly 46s linear infinite;
@@ -283,8 +363,30 @@ h1 { font-size: 26px; font-weight: 700; letter-spacing: -.02em; }
   to   { transform: translateX(calc(100vw + 80px)); }
 }
 
-/* canvas da avalanche, por cima da pintura */
-#snow {
+/* seabus cruzando o lago */
+.seabus {
+  animation: sail 90s linear infinite;
+  animation-delay: -30s;
+}
+@keyframes sail {
+  from { transform: translateX(-80px); }
+  to   { transform: translateX(1600px); }
+}
+
+/* ondulações na agua quando chove */
+.ripples { opacity: 0; transition: opacity .8s ease; }
+body.raining .ripples { opacity: 1; }
+.rip {
+  fill: none; stroke: var(--refl); stroke-width: 1;
+  animation: ripple 3.2s ease-out infinite;
+}
+@keyframes ripple {
+  from { rx: 4px; ry: 1.6px; opacity: .5; }
+  to   { rx: 30px; ry: 10px; opacity: 0; }
+}
+
+/* canvas de efeitos por cima da pintura */
+#snow, #night {
   position: absolute; inset: 0;
   width: 100%; height: 100%;
   pointer-events: none;
@@ -293,7 +395,7 @@ h1 { font-size: 26px; font-weight: 700; letter-spacing: -.02em; }
 /* legenda sobre a pintura */
 .scene-caption {
   position: absolute; left: 0; right: 0; bottom: 0;
-  display: flex; justify-content: space-between;
+  display: flex; justify-content: space-between; gap: 16px;
   padding: 14px 22px;
   font-size: 12.5px;
   color: var(--caption-on-scene);
@@ -302,8 +404,9 @@ h1 { font-size: 26px; font-weight: 700; letter-spacing: -.02em; }
   z-index: 5;
 }
 .caption-hint { opacity: .75; }
+#van-time { font-variant-numeric: tabular-nums; }
 
-/* ── chuva ── */
+/* ── tempo (chuva / neve) ── */
 #rain {
   position: fixed; inset: 0;
   pointer-events: none;
@@ -311,15 +414,17 @@ h1 { font-size: 26px; font-weight: 700; letter-spacing: -.02em; }
   opacity: 0;
   transition: opacity 1.2s ease;
 }
-body.raining #rain { opacity: 1; }
+body.raining #rain, body.snowing #rain { opacity: 1; }
 
 @media (max-width: 560px) {
   .page { padding-top: 36px; }
   .topbar { margin-bottom: 52px; }
   h1 { font-size: 22px; }
   .scene { height: 280px; }
+  .boarding { left: 0; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .plane { animation: none; display: none; }
+  .plane, .seabus { animation: none; }
   .scene.shake { animation: none; }
+  .rip { animation: none; }
 }

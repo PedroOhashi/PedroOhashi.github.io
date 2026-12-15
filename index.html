@@ -9,11 +9,15 @@
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="styles.css">
 <script>
-  // aplica o tema antes do paint pra evitar flash
+  // tema antes do paint: preferencia salva, senao segue o ceu de Vancouver
   (function () {
     var saved = localStorage.getItem('theme');
-    var dark = saved ? saved === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
-    if (dark) document.documentElement.classList.add('dark');
+    var mode = saved;
+    if (!mode) {
+      var h = +new Intl.DateTimeFormat('en-US', { timeZone: 'America/Vancouver', hour: 'numeric', hour12: false }).format(new Date());
+      mode = (h >= 7 && h < 17) ? 'light' : (h < 20 ? 'dusk' : 'dark');
+    }
+    if (mode === 'dark' || mode === 'dusk') document.documentElement.classList.add(mode);
   })();
 </script>
 </head>
@@ -55,8 +59,8 @@
           <path d="M7 1 A6 6 0 0 1 7 13 Z" fill="currentColor"/>
         </svg>
       </button>
-      <button id="btn-rain" onclick="toggleRain()">
-        <span data-i18n="rain"></span><span class="key-hint">R</span>
+      <button id="btn-rain" onclick="toggleWeather()">
+        <span id="weather-label" data-i18n="rain"></span><span class="key-hint">R</span>
       </button>
     </div>
   </div>
@@ -70,6 +74,10 @@
         <path d="M1 10 L5 3 L7.5 7 L10 2 L14 10 Z" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/>
       </svg>
       <span data-i18n="chapter"></span>
+      <div class="boarding">
+        <div class="route">GRU <span class="plane-ic">✈</span> YVR</div>
+        <div class="meta">one-way · <span data-i18n="ticketMeta"></span></div>
+      </div>
     </div>
 
     <div class="bio" data-i18n-html="bio"></div>
@@ -83,7 +91,7 @@
 <!-- ── pintura: montanhas nevadas de Vancouver ── -->
 <div class="scene" id="scene">
 
-  <!-- ceu: nuvens, lua, estrelas -->
+  <!-- ceu: nuvens, sol, lua, estrelas -->
   <div class="layer" data-depth="4">
     <svg viewBox="0 0 1440 480" preserveAspectRatio="xMidYMax slice">
       <g filter="url(#paint-soft)">
@@ -93,6 +101,10 @@
         <ellipse class="cloud" cx="1180" cy="105" rx="110" ry="20"/>
         <ellipse class="cloud" cx="600" cy="120" rx="80" ry="14"/>
       </g>
+      <!-- sol baixo (entardecer) -->
+      <circle class="sun-halo" cx="500" cy="252" r="52"/>
+      <circle class="sun" cx="500" cy="252" r="30"/>
+      <!-- lua + estrelas (noite) -->
       <circle class="moon" cx="1090" cy="70" r="22"/>
       <circle class="moon-halo" cx="1090" cy="70" r="34"/>
       <g class="stars">
@@ -161,7 +173,7 @@
     </svg>
   </div>
 
-  <!-- lago + reflexos + trapiche -->
+  <!-- lago + reflexos + trapiche + seabus -->
   <div class="layer" data-depth="24">
     <svg viewBox="0 0 1440 480" preserveAspectRatio="xMidYMax slice">
       <rect class="water-l" x="-40" y="352" width="1560" height="128"/>
@@ -171,6 +183,14 @@
         <path class="refl" d="M440 365 L470 395 L505 365 L520 375 L470 415 L425 375 Z"/>
         <path class="refl" d="M790 365 L820 395 L855 365 L868 374 L820 412 L776 374 Z"/>
       </g>
+      <!-- caminho do sol na agua (entardecer) -->
+      <g class="sunpath">
+        <line x1="450" y1="378" x2="550" y2="378"/>
+        <line x1="465" y1="392" x2="535" y2="392"/>
+        <line x1="455" y1="408" x2="545" y2="408"/>
+        <line x1="470" y1="428" x2="530" y2="428"/>
+        <line x1="478" y1="450" x2="522" y2="450"/>
+      </g>
       <!-- caminho da lua na agua (noite) -->
       <g class="moonpath">
         <line x1="1050" y1="380" x2="1130" y2="380"/>
@@ -178,6 +198,14 @@
         <line x1="1055" y1="412" x2="1125" y2="412"/>
         <line x1="1065" y1="432" x2="1115" y2="432"/>
         <line x1="1070" y1="452" x2="1110" y2="452"/>
+      </g>
+      <!-- ondulacoes da chuva -->
+      <g class="ripples">
+        <ellipse class="rip" cx="380" cy="420" rx="4" ry="1.6"/>
+        <ellipse class="rip" cx="700" cy="400" rx="4" ry="1.6" style="animation-delay:-1.1s"/>
+        <ellipse class="rip" cx="950" cy="430" rx="4" ry="1.6" style="animation-delay:-2.2s"/>
+        <ellipse class="rip" cx="240" cy="445" rx="4" ry="1.6" style="animation-delay:-.6s"/>
+        <ellipse class="rip" cx="1150" cy="415" rx="4" ry="1.6" style="animation-delay:-1.7s"/>
       </g>
       <!-- brilhos na agua -->
       <g class="shimmer">
@@ -188,7 +216,18 @@
         <line x1="60"  y1="430" x2="170" y2="430"/>
         <line x1="1200" y1="410" x2="1330" y2="410"/>
       </g>
-      <!-- trapiche com telhado verde (como o da foto) -->
+      <!-- seabus: a balsa de vancouver -->
+      <g class="seabus">
+        <g class="boat-parts">
+          <path d="M0 412 L6 405 L40 405 L46 412 Z"/>
+          <rect x="10" y="398" width="24" height="7" rx="1.5"/>
+        </g>
+        <rect class="win" x="13" y="400" width="4" height="3"/>
+        <rect class="win" x="20" y="400" width="4" height="3"/>
+        <rect class="win" x="27" y="400" width="4" height="3"/>
+        <line class="refl" x1="-30" y1="413" x2="-4" y2="413" opacity=".5"/>
+      </g>
+      <!-- trapiche com telhado verde -->
       <g filter="url(#paint)">
         <rect class="dock-w" x="140" y="368" width="70" height="8"/>
         <rect class="dock-w" x="148" y="376" width="5" height="18"/>
@@ -224,11 +263,12 @@
     </svg>
   </div>
 
+  <canvas id="night"></canvas>
   <canvas id="snow"></canvas>
 
   <div class="scene-caption">
     <span data-i18n="caption"></span>
-    <span class="caption-hint" data-i18n="captionHint"></span>
+    <span><span id="van-time"></span>&nbsp;·&nbsp;<span class="caption-hint" data-i18n="captionHint"></span></span>
   </div>
 </div>
 

@@ -10,8 +10,12 @@
 <script>
   (function () {
     var saved = localStorage.getItem('theme');
-    var dark = saved ? saved === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
-    if (dark) document.documentElement.classList.add('dark');
+    var mode = saved;
+    if (!mode) {
+      var h = +new Intl.DateTimeFormat('en-US', { timeZone: 'America/Vancouver', hour: 'numeric', hour12: false }).format(new Date());
+      mode = (h >= 7 && h < 17) ? 'light' : (h < 20 ? 'dusk' : 'dark');
+    }
+    if (mode === 'dark' || mode === 'dusk') document.documentElement.classList.add(mode);
   })();
 </script>
 </head>
@@ -34,8 +38,8 @@
           <path d="M7 1 A6 6 0 0 1 7 13 Z" fill="currentColor"/>
         </svg>
       </button>
-      <button id="btn-rain" onclick="toggleRain()">
-        <span data-i18n="rain"></span><span class="key-hint">R</span>
+      <button id="btn-rain" onclick="toggleWeather()">
+        <span id="weather-label" data-i18n="rain"></span><span class="key-hint">R</span>
       </button>
     </div>
   </div>
