@@ -1,78 +1,101 @@
 /* ============================================================
-   TEMA — todas as cores do site e da cena vivem aqui.
-   Claro = Vancouver de dia · Escuro = Vancouver de noite
+   TEMA — cores do site e da pintura.
+   Claro = montanhas de dia · Escuro = montanhas de noite
    ============================================================ */
 :root {
   --bg: #f7f6f2;
-  --bg-scene-top: #eef0ee;
-  --bg-scene-mid: #dde5e6;
   --text: #1a1a1a;
   --muted: #75726c;
   --accent: #2b6777;
   --line: #e3e1da;
   --sel: #cfe3e8;
+  --caption-on-scene: #ffffff;
 
-  /* cena */
-  --m-far: #ccd8de;
-  --m-near: #a7bcc7;
-  --water: #a8bfcb;
-  --bld: #24414f;
-  --sails-fill: #eef2f3;
-  --sails-stroke: #24414f;
+  /* ceu e agua */
+  --sky-top: #a9c8d9;
+  --sky-mid: #d8e5e8;
+  --water: #7d99a8;
+
+  /* montanhas */
+  --peak-base: #8ba1b4;
+  --peak-sh: #6b8296;
+  --snow: #f3f7f8;
+  --snow-sh: #d6e2e9;
+  --forest-far: #5c7a70;
+  --forest-near: #3e5a50;
+
+  /* detalhes */
+  --cloud: #f0f4f5;
+  --refl: #c3d5db;
+  --dock-wood: #6e5f4e;
+  --dock-roof: #6f9e63;
+  --win: transparent;
   --moon: transparent;
   --moon-halo: transparent;
   --stars: transparent;
-  --win: transparent;
-  --shimmer: #ffffff;
-  --shimmer-op: .35;
-  --refl: transparent;
-  --dome: #24414f;
+  --moonpath: transparent;
+  --climber: #c4452f;
+  --plane-c: #37505f;
   --rain-color: 110, 140, 160;
 }
 
 /* chuva de dia */
 body.raining {
   --bg: #ecefee;
-  --bg-scene-top: #dfe5e4;
-  --bg-scene-mid: #ccd6d7;
-  --m-far: #b9c8cf;
-  --m-near: #93a9b4;
-  --water: #92aab7;
+  --sky-top: #8fa9b8;
+  --sky-mid: #b9c6c9;
+  --peak-base: #7b8fa0;
+  --peak-sh: #617586;
+  --snow: #e6ecef;
+  --snow-sh: #c3d0d8;
+  --forest-far: #51695f;
+  --forest-near: #374e46;
+  --water: #6f8a99;
+  --cloud: #d4dcdd;
+  --refl: #a9bfc8;
 }
 
 /* noite */
 html.dark {
   --bg: #10161b;
-  --bg-scene-top: #0e1a24;
-  --bg-scene-mid: #12232f;
   --text: #e8e6e1;
   --muted: #8a8d90;
   --accent: #7fb4c4;
   --line: #2a3138;
   --sel: #1e3a45;
+  --caption-on-scene: #e8e6e1;
 
-  --m-far: #16222c;
-  --m-near: #101c25;
-  --water: #0e1c26;
-  --bld: #060d13;
-  --sails-fill: #1d2f3a;
-  --sails-stroke: #35505f;
-  --moon: #e8e3d0;
-  --moon-halo: rgba(232, 227, 208, .06);
-  --stars: #c8d2d8;
+  --sky-top: #0a1420;
+  --sky-mid: #12222f;
+  --water: #0b1824;
+
+  --peak-base: #26394a;
+  --peak-sh: #1a2a38;
+  --snow: #aebfcd;
+  --snow-sh: #7e95a8;
+  --forest-far: #13222c;
+  --forest-near: #0d1820;
+
+  --cloud: #1b2b38;
+  --refl: #1d3040;
+  --dock-wood: #241f19;
+  --dock-roof: #2c3d31;
   --win: #f0c46e;
-  --shimmer: #f0c46e;
-  --shimmer-op: .12;
-  --refl: #f0c46e;
-  --dome: #0a141c;
+  --moon: #eae5d2;
+  --moon-halo: rgba(234, 229, 210, .07);
+  --stars: #c8d2d8;
+  --moonpath: #d8cfb0;
+  --climber: #e06a4a;
+  --plane-c: #0e1a24;
   --rain-color: 170, 195, 215;
 }
 
 /* noite + chuva */
 html.dark body.raining {
   --bg: #0d1318;
-  --bg-scene-top: #0a151d;
-  --water: #0b1822;
+  --sky-top: #08101a;
+  --sky-mid: #0e1c28;
+  --water: #091522;
 }
 
 * { margin: 0; padding: 0; box-sizing: border-box; }
@@ -83,17 +106,19 @@ body {
   color: var(--text);
   line-height: 1.65;
   font-size: 15.5px;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
   transition: background .6s ease, color .6s ease;
 }
 ::selection { background: var(--sel); }
 
 .page {
   max-width: 620px;
+  width: 100%;
   margin: 0 auto;
-  padding: 56px 24px 0;
-  min-height: 100vh;
-  display: flex;
-  flex-direction: column;
+  padding: 56px 24px 40px;
+  flex: 1;
 }
 
 /* ── barra superior ── */
@@ -104,7 +129,10 @@ body {
   margin-bottom: 72px;
   font-size: 13px;
 }
-.brand { font-weight: 600; letter-spacing: -.01em; }
+.brand {
+  font-weight: 600; letter-spacing: -.01em;
+  color: var(--text); text-decoration: none;
+}
 .controls { display: flex; gap: 18px; align-items: center; color: var(--muted); }
 .controls button {
   background: none; border: none; cursor: pointer;
@@ -150,27 +178,29 @@ h1 { font-size: 26px; font-weight: 700; letter-spacing: -.02em; }
 .social a:hover { border-color: var(--text); }
 .social span { color: var(--line); margin: 0 10px; }
 
-/* ── abas ── */
-.tabs { display: flex; gap: 26px; margin-bottom: 30px; }
+/* ── abas (navegacao pra paginas) ── */
+.tabs { display: flex; gap: 26px; margin-bottom: 8px; }
 .tab {
-  background: none; border: none; cursor: pointer;
   font: inherit; font-size: 15.5px;
-  color: var(--muted); padding: 0 0 3px;
+  color: var(--muted); text-decoration: none;
+  padding: 0 0 3px;
   border-bottom: 2px solid transparent;
   transition: color .2s, border-color .2s;
 }
 .tab b { font-weight: 600; color: var(--accent); margin-right: 2px; }
-.tab:hover { color: var(--text); }
-.tab.active { color: var(--text); border-bottom-color: var(--text); }
+.tab:hover { color: var(--text); border-bottom-color: var(--text); }
 
-/* ── paineis ── */
-.panel { display: none; margin-bottom: 56px; min-height: 220px; }
-.panel.active { display: block; animation: rise .35s ease; }
-@keyframes rise {
-  from { opacity: 0; transform: translateY(8px); }
-  to   { opacity: 1; transform: none; }
+/* ── paginas internas ── */
+.back {
+  display: inline-block;
+  color: var(--muted); text-decoration: none;
+  font-size: 14px; margin-bottom: 36px;
+  transition: color .2s;
 }
-.entry { margin-bottom: 26px; }
+.back:hover { color: var(--text); }
+.page-title { font-size: 22px; font-weight: 700; letter-spacing: -.02em; margin-bottom: 40px; }
+
+.entry { margin-bottom: 34px; }
 .entry .years {
   color: var(--muted); font-size: 13px;
   display: block; margin-bottom: 2px;
@@ -182,64 +212,96 @@ h1 { font-size: 26px; font-weight: 700; letter-spacing: -.02em; }
   border-bottom: 1px solid var(--line);
 }
 .entry .title a:hover { border-color: var(--text); }
-.entry .desc { color: var(--muted); font-size: 14.5px; }
+.entry .desc { color: var(--muted); font-size: 14.5px; margin-top: 2px; }
 .entry .desc strong { color: var(--text); font-weight: 600; }
+.entry .points {
+  margin: 8px 0 0 18px;
+  color: var(--muted); font-size: 14px;
+}
+.entry .points li { margin-bottom: 3px; }
+.entry .points li::marker { color: var(--line); }
 
-/* ── cena vancouver ── */
-.scene-wrap { margin-top: auto; }
+/* ── pintura vancouver (rodape full-bleed) ── */
 .scene {
   position: relative;
-  height: 330px;
+  height: clamp(300px, 44vh, 460px);
   overflow: hidden;
-  border-radius: 10px 10px 0 0;
+  cursor: crosshair;
   background: linear-gradient(to bottom,
-    var(--bg-scene-top) 0%,
-    var(--bg-scene-mid) 55%,
-    var(--water) 55.2%,
+    var(--sky-top) 0%,
+    var(--sky-mid) 52%,
+    var(--water) 52.2%,
     var(--water) 100%);
   transition: background .8s ease;
 }
+.scene.shake { animation: shake .5s ease; }
+@keyframes shake {
+  0%,100% { transform: none; }
+  25% { transform: translate(2px, 1px); }
+  50% { transform: translate(-2px, -1px); }
+  75% { transform: translate(1px, 1px); }
+}
 .layer {
-  position: absolute; bottom: 0; left: -4%;
-  width: 108%; height: 100%;
+  position: absolute; bottom: 0; left: -3%;
+  width: 106%; height: 100%;
+  pointer-events: none;
   will-change: transform;
 }
 .layer svg { width: 100%; height: 100%; display: block; }
 
-.m-far    { fill: var(--m-far);    transition: fill .8s ease; }
-.m-near   { fill: var(--m-near);   transition: fill .8s ease; }
-.bld      { fill: var(--bld);      transition: fill .8s ease; }
-.dome     { fill: var(--dome);     transition: fill .8s ease; }
-.moon     { fill: var(--moon);     transition: fill .8s ease; }
-.moon-halo{ fill: var(--moon-halo);transition: fill .8s ease; }
-.stars circle { fill: var(--stars);transition: fill .8s ease; }
-.win rect { fill: var(--win);      transition: fill .8s ease; }
-.trees *  { fill: var(--bld); opacity: .85; }
-.sails path {
-  fill: var(--sails-fill);
-  stroke: var(--sails-stroke);
-  stroke-width: 1.5;
-  transition: fill .8s ease, stroke .8s ease;
-}
-.shimmer line { stroke: var(--shimmer); stroke-width: 1.4; opacity: var(--shimmer-op); }
-.refl line    { stroke: var(--refl);    stroke-width: 1.4; opacity: .35; }
-.plane-part   { fill: var(--bld); }
+/* cores da pintura (mudam com o tema) */
+.sky-hi   { fill: var(--sky-mid); }
+.cloud    { fill: var(--cloud); opacity: .9; transition: fill .8s ease; }
+.peak     { fill: var(--peak-base); transition: fill .8s ease; }
+.peak-sh  { fill: var(--peak-sh);   transition: fill .8s ease; }
+.snow     { fill: var(--snow);      transition: fill .8s ease; }
+.snow-sh  { fill: var(--snow-sh);   transition: fill .8s ease; }
+.forest-f { fill: var(--forest-far);  transition: fill .8s ease; }
+.forest-n { fill: var(--forest-near); transition: fill .8s ease; }
+.water-l  { fill: var(--water); }
+.refl     { fill: var(--refl); opacity: .5; transition: fill .8s ease; }
+.shimmer line { stroke: var(--refl); stroke-width: 1.4; opacity: .4; }
+.dock-w   { fill: var(--dock-wood); transition: fill .8s ease; }
+.dock-r   { fill: var(--dock-roof); transition: fill .8s ease; }
+.win      { fill: var(--win); transition: fill .8s ease; }
+.moon     { fill: var(--moon); transition: fill .8s ease; }
+.moon-halo{ fill: var(--moon-halo); transition: fill .8s ease; }
+.stars circle { fill: var(--stars); transition: fill .8s ease; }
+.moonpath line { stroke: var(--moonpath); stroke-width: 1.6; opacity: .35; }
+.climber  { fill: var(--climber); transition: fill .8s ease; }
+.plane-part { fill: var(--plane-c); transition: fill .8s ease; }
 
+/* hidroaviao */
 .plane {
-  position: absolute; top: 18%; left: 0;
-  animation: fly 42s linear infinite;
-  opacity: .55;
+  position: absolute; top: 16%; left: 0;
+  animation: fly 46s linear infinite;
+  opacity: .6;
+  pointer-events: none;
 }
 @keyframes fly {
   from { transform: translateX(-80px); }
   to   { transform: translateX(calc(100vw + 80px)); }
 }
-.caption {
-  color: var(--muted);
-  font-size: 13px;
-  padding: 14px 2px 26px;
-  display: flex; justify-content: space-between;
+
+/* canvas da avalanche, por cima da pintura */
+#snow {
+  position: absolute; inset: 0;
+  width: 100%; height: 100%;
+  pointer-events: none;
 }
+
+/* legenda sobre a pintura */
+.scene-caption {
+  position: absolute; left: 0; right: 0; bottom: 0;
+  display: flex; justify-content: space-between;
+  padding: 14px 22px;
+  font-size: 12.5px;
+  color: var(--caption-on-scene);
+  text-shadow: 0 1px 6px rgba(10, 20, 28, .55);
+  pointer-events: none;
+  z-index: 5;
+}
+.caption-hint { opacity: .75; }
 
 /* ── chuva ── */
 #rain {
@@ -251,19 +313,13 @@ h1 { font-size: 26px; font-weight: 700; letter-spacing: -.02em; }
 }
 body.raining #rain { opacity: 1; }
 
-footer {
-  color: var(--muted); font-size: 12.5px;
-  padding: 0 2px 20px;
-  display: flex; justify-content: space-between;
-}
-
 @media (max-width: 560px) {
   .page { padding-top: 36px; }
   .topbar { margin-bottom: 52px; }
   h1 { font-size: 22px; }
-  .scene { height: 260px; }
+  .scene { height: 280px; }
 }
 @media (prefers-reduced-motion: reduce) {
   .plane { animation: none; display: none; }
-  .panel.active { animation: none; }
+  .scene.shake { animation: none; }
 }

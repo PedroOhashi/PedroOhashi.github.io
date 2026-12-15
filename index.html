@@ -17,14 +17,32 @@
   })();
 </script>
 </head>
-<body>
+<body data-page="home">
 
 <canvas id="rain"></canvas>
+
+<!-- filtros "pintura" compartilhados por todos os SVGs -->
+<svg width="0" height="0" style="position:absolute">
+  <defs>
+    <filter id="paint" x="-5%" y="-5%" width="110%" height="110%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.011" numOctaves="3" seed="7" result="n"/>
+      <feDisplacementMap in="SourceGraphic" in2="n" scale="14" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+    <filter id="paint-soft" x="-5%" y="-5%" width="110%" height="110%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.02" numOctaves="2" seed="3" result="n"/>
+      <feDisplacementMap in="SourceGraphic" in2="n" scale="26" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+    <filter id="grain">
+      <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" result="n"/>
+      <feColorMatrix in="n" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 0.05 0"/>
+    </filter>
+  </defs>
+</svg>
 
 <div class="page">
 
   <div class="topbar">
-    <span class="brand">PO</span>
+    <a class="brand" href="index.html">PO</a>
     <div class="controls">
       <div class="lang">
         <button id="btn-pt" class="active" onclick="setLang('pt')">Pt</button>
@@ -34,7 +52,7 @@
       <button id="btn-theme" onclick="toggleTheme()" aria-label="theme">
         <svg width="14" height="14" viewBox="0 0 14 14">
           <circle cx="7" cy="7" r="6" fill="none" stroke="currentColor" stroke-width="1.4"/>
-          <path class="theme-half" d="M7 1 A6 6 0 0 1 7 13 Z" fill="currentColor"/>
+          <path d="M7 1 A6 6 0 0 1 7 13 Z" fill="currentColor"/>
         </svg>
       </button>
       <button id="btn-rain" onclick="toggleRain()">
@@ -58,138 +76,160 @@
 
     <div class="social" data-i18n-html="social"></div>
 
-    <div class="tabs" id="tabs"></div>
-    <div id="panel" class="panel"></div>
+    <nav class="tabs" id="tabs"></nav>
   </main>
+</div>
 
-  <div class="scene-wrap">
-    <div class="scene" id="scene">
+<!-- ── pintura: montanhas nevadas de Vancouver ── -->
+<div class="scene" id="scene">
 
-      <!-- fundo: ceu, lua, estrelas -->
-      <div class="layer" data-depth="4">
-        <svg viewBox="0 0 1248 330" preserveAspectRatio="xMidYMax slice">
-          <circle class="moon" cx="1050" cy="70" r="20"/>
-          <circle class="moon-halo" cx="1050" cy="70" r="30"/>
-          <g class="stars">
-            <circle cx="150" cy="50" r="1.2"/><circle cx="300" cy="30" r="1"/>
-            <circle cx="480" cy="70" r="1.3"/><circle cx="700" cy="40" r="1"/>
-            <circle cx="880" cy="60" r="1.2"/><circle cx="1150" cy="45" r="1"/>
-            <circle cx="90" cy="110" r="1"/><circle cx="580" cy="20" r="1.1"/>
-            <circle cx="990" cy="30" r="1"/><circle cx="380" cy="90" r="1"/>
-          </g>
-        </svg>
-      </div>
-
-      <!-- montanhas distantes -->
-      <div class="layer" data-depth="8">
-        <svg viewBox="0 0 1248 330" preserveAspectRatio="xMidYMax slice">
-          <path class="m-far" d="M-40 182 L60 140 L130 168 L210 108 L280 152 L340 122 L430 176 L510 130 L590 168 L670 116 L760 160 L830 128 L920 172 L1010 120 L1090 156 L1170 132 L1290 170 L1290 330 L-40 330 Z"/>
-        </svg>
-      </div>
-
-      <!-- crista proxima + agua -->
-      <div class="layer" data-depth="16">
-        <svg viewBox="0 0 1248 330" preserveAspectRatio="xMidYMax slice">
-          <path class="m-near" d="M-40 210 L90 170 L170 200 L260 158 L350 198 L470 164 L560 204 L680 162 L780 200 L900 168 L1000 202 L1120 172 L1290 206 L1290 330 L-40 330 Z" opacity=".9"/>
-          <g class="shimmer">
-            <line x1="180" y1="248" x2="330" y2="248"/>
-            <line x1="520" y1="262" x2="640" y2="262"/>
-            <line x1="760" y1="252" x2="905" y2="252"/>
-            <line x1="980" y1="272" x2="1120" y2="272"/>
-            <line x1="60"  y1="276" x2="170" y2="276"/>
-          </g>
-          <g class="refl">
-            <line x1="320" y1="240" x2="370" y2="240"/>
-            <line x1="480" y1="255" x2="545" y2="255"/>
-            <line x1="715" y1="245" x2="800" y2="245"/>
-            <line x1="960" y1="258" x2="1020" y2="258"/>
-          </g>
-        </svg>
-      </div>
-
-      <!-- skyline -->
-      <div class="layer" data-depth="26">
-        <svg viewBox="0 0 1248 330" preserveAspectRatio="xMidYMax slice">
-          <g class="bld">
-            <rect x="120" y="158" width="34" height="172"/>
-            <rect x="166" y="186" width="26" height="144"/>
-            <rect x="205" y="140" width="30" height="190"/>
-            <rect x="248" y="170" width="24" height="160"/>
-            <rect x="330" y="120" width="16" height="210"/>
-            <rect x="392" y="152" width="30" height="178"/>
-            <rect x="436" y="178" width="22" height="152"/>
-            <rect x="470" y="132" width="34" height="198"/>
-            <rect x="520" y="164" width="26" height="166"/>
-            <rect x="560" y="190" width="20" height="140"/>
-            <rect x="596" y="150" width="30" height="180"/>
-            <rect x="640" y="176" width="24" height="154"/>
-          </g>
-          <!-- Harbour Centre: disco do mirante -->
-          <ellipse class="bld" cx="338" cy="112" rx="26" ry="12"/>
-          <rect class="bld" x="336" y="86" width="3.5" height="26"/>
-          <!-- janelas acesas (so aparecem no tema escuro) -->
-          <g class="win">
-            <rect x="127" y="175" width="5" height="6"/><rect x="140" y="195" width="5" height="6"/>
-            <rect x="127" y="220" width="5" height="6"/><rect x="140" y="250" width="5" height="6"/>
-            <rect x="212" y="158" width="5" height="6"/><rect x="224" y="185" width="5" height="6"/>
-            <rect x="212" y="215" width="5" height="6"/><rect x="253" y="190" width="5" height="6"/>
-            <rect x="333" y="135" width="4" height="6"/><rect x="339" y="160" width="4" height="6"/>
-            <rect x="399" y="168" width="5" height="6"/><rect x="410" y="200" width="5" height="6"/>
-            <rect x="399" y="235" width="5" height="6"/><rect x="478" y="150" width="5" height="6"/>
-            <rect x="492" y="180" width="5" height="6"/><rect x="478" y="215" width="5" height="6"/>
-            <rect x="492" y="250" width="5" height="6"/><rect x="527" y="180" width="5" height="6"/>
-            <rect x="527" y="215" width="5" height="6"/><rect x="566" y="205" width="5" height="6"/>
-            <rect x="603" y="165" width="5" height="6"/><rect x="615" y="200" width="5" height="6"/>
-            <rect x="603" y="240" width="5" height="6"/><rect x="647" y="195" width="5" height="6"/>
-            <rect x="647" y="230" width="5" height="6"/>
-          </g>
-          <!-- Canada Place: velas -->
-          <g class="sails">
-            <path d="M700 210 L724 148 L748 210 Z"/>
-            <path d="M740 210 L764 138 L788 210 Z"/>
-            <path d="M780 210 L804 148 L828 210 Z"/>
-            <path d="M820 210 L844 158 L868 210 Z"/>
-            <path d="M860 210 L882 168 L904 210 Z"/>
-          </g>
-          <rect class="bld" x="700" y="210" width="215" height="14"/>
-          <!-- Science World: domo geodesico -->
-          <path class="dome" d="M960 224 A36 36 0 0 1 1032 224 Z"/>
-          <rect class="bld" x="952" y="222" width="88" height="8"/>
-          <!-- solo -->
-          <rect class="bld" x="-40" y="322" width="1330" height="8"/>
-          <!-- conifers entre os predios -->
-          <g class="trees">
-            <circle cx="86"  cy="300" r="12"/><rect x="84" y="300" width="4" height="30"/>
-            <circle cx="290" cy="296" r="14"/><rect x="288" y="298" width="4" height="32"/>
-            <circle cx="672" cy="302" r="11"/><rect x="670" y="300" width="4" height="30"/>
-            <circle cx="1080" cy="298" r="13"/><rect x="1078" y="298" width="4" height="32"/>
-          </g>
-        </svg>
-      </div>
-
-      <!-- hidroaviao -->
-      <div class="plane">
-        <svg width="42" height="16" viewBox="0 0 42 16">
-          <rect class="plane-part" x="8" y="6" width="24" height="4" rx="2"/>
-          <path class="plane-part" d="M32 6 L40 2 L40 8 L32 9 Z"/>
-          <rect class="plane-part" x="16" y="0" width="12" height="3" rx="1.5"/>
-          <rect class="plane-part" x="14" y="11" width="16" height="2" rx="1"/>
-          <rect class="plane-part" x="16" y="10" width="2" height="2"/>
-          <rect class="plane-part" x="26" y="10" width="2" height="2"/>
-        </svg>
-      </div>
-
-    </div>
-    <div class="caption">
-      <span data-i18n="caption"></span>
-      <span>Vancouver, BC</span>
-    </div>
+  <!-- ceu: nuvens, lua, estrelas -->
+  <div class="layer" data-depth="4">
+    <svg viewBox="0 0 1440 480" preserveAspectRatio="xMidYMax slice">
+      <g filter="url(#paint-soft)">
+        <ellipse class="cloud" cx="260" cy="80" rx="130" ry="26"/>
+        <ellipse class="cloud" cx="330" cy="100" rx="100" ry="20"/>
+        <ellipse class="cloud" cx="820" cy="60" rx="150" ry="24"/>
+        <ellipse class="cloud" cx="1180" cy="105" rx="110" ry="20"/>
+        <ellipse class="cloud" cx="600" cy="120" rx="80" ry="14"/>
+      </g>
+      <circle class="moon" cx="1090" cy="70" r="22"/>
+      <circle class="moon-halo" cx="1090" cy="70" r="34"/>
+      <g class="stars">
+        <circle cx="150" cy="50" r="1.2"/><circle cx="300" cy="30" r="1"/>
+        <circle cx="480" cy="70" r="1.3"/><circle cx="700" cy="40" r="1"/>
+        <circle cx="880" cy="60" r="1.2"/><circle cx="1180" cy="40" r="1"/>
+        <circle cx="90" cy="110" r="1"/><circle cx="580" cy="20" r="1.1"/>
+        <circle cx="990" cy="30" r="1"/><circle cx="380" cy="90" r="1"/>
+        <circle cx="1330" cy="80" r="1.2"/><circle cx="1260" cy="140" r="1"/>
+      </g>
+    </svg>
   </div>
 
-  <footer>
-    <span>© 2026 Pedro Ohashi</span>
-    <span data-i18n="footer"></span>
-  </footer>
+  <!-- macico nevado -->
+  <div class="layer" data-depth="8">
+    <svg viewBox="0 0 1440 480" preserveAspectRatio="xMidYMax slice">
+      <g filter="url(#paint)">
+        <path class="peak" d="M-40 330 L100 250 L190 280 L290 170 L360 210 L470 90 L560 150 L640 60 L720 140 L820 90 L920 180 L1020 140 L1120 200 L1240 160 L1340 220 L1480 190 L1480 335 L1300 340 L1100 330 L900 342 L700 330 L500 340 L300 332 L120 340 L-40 332 Z"/>
+        <!-- faces de sombra -->
+        <path class="peak-sh" d="M640 60 L720 140 L680 190 L652 120 Z"/>
+        <path class="peak-sh" d="M470 90 L530 170 L496 200 L478 140 Z"/>
+        <path class="peak-sh" d="M820 90 L880 160 L848 195 L830 140 Z"/>
+        <path class="peak-sh" d="M290 170 L340 230 L314 252 L300 210 Z"/>
+        <!-- neve nos picos -->
+        <path class="snow" d="M598 118 L640 58 L684 122 L664 108 L650 138 L636 104 L620 130 Z"/>
+        <path class="snow-sh" d="M640 58 L684 122 L664 108 L652 132 Z"/>
+        <path class="snow" d="M428 142 L470 88 L514 144 L496 134 L480 162 L466 130 L448 154 Z"/>
+        <path class="snow-sh" d="M470 88 L514 144 L496 134 L480 158 Z"/>
+        <path class="snow" d="M782 148 L820 88 L860 150 L843 138 L828 166 L814 136 L798 154 Z"/>
+        <path class="snow" d="M252 210 L290 168 L330 212 L312 202 L298 226 L286 200 L270 220 Z"/>
+        <path class="snow" d="M988 180 L1020 138 L1054 182 L1038 172 L1026 194 L1014 170 L1000 186 Z"/>
+        <path class="snow" d="M1214 194 L1240 158 L1268 196 L1252 188 L1242 206 L1230 188 Z"/>
+        <!-- veios de neve descendo -->
+        <path class="snow-sh" d="M626 150 L640 138 L628 210 Z" opacity=".7"/>
+        <path class="snow-sh" d="M458 170 L470 156 L460 230 Z" opacity=".7"/>
+        <path class="snow-sh" d="M812 175 L824 160 L812 235 Z" opacity=".7"/>
+      </g>
+    </svg>
+  </div>
+
+  <!-- cristas de floresta + escaladores -->
+  <div class="layer" data-depth="15">
+    <svg viewBox="0 0 1440 480" preserveAspectRatio="xMidYMax slice">
+      <g filter="url(#paint)">
+        <path class="forest-f" d="M-40 350 L140 300 L300 338 L460 308 L660 344 L860 306 L1060 342 L1260 312 L1480 344 L1480 358 L1300 364 L1080 356 L880 366 L660 356 L440 364 L220 356 L-40 360 Z"/>
+        <path class="forest-n" d="M-40 375 L120 340 L160 350 L230 335 L330 365 L430 340 L520 368 L640 342 L760 372 L880 345 L980 370 L1120 342 L1200 360 L1280 340 L1380 368 L1480 350 L1480 480 L-40 480 Z"/>
+      </g>
+      <!-- escaladores subindo a crista -->
+      <g>
+        <g class="climber">
+          <circle r="2.6"/><circle class="peak-sh" cy="-4.5" r="1.4"/>
+          <animateMotion dur="90s" repeatCount="indefinite"
+            path="M1240 342 L1270 328 L1310 334 L1350 322 L1400 330"/>
+        </g>
+        <g class="climber">
+          <circle r="2.6"/><circle class="peak-sh" cy="-4.5" r="1.4"/>
+          <animateMotion dur="90s" begin="-30s" repeatCount="indefinite"
+            path="M1240 342 L1270 328 L1310 334 L1350 322 L1400 330"/>
+        </g>
+        <g class="climber">
+          <circle r="2.6"/><circle class="peak-sh" cy="-4.5" r="1.4"/>
+          <animateMotion dur="90s" begin="-60s" repeatCount="indefinite"
+            path="M1240 342 L1270 328 L1310 334 L1350 322 L1400 330"/>
+        </g>
+      </g>
+    </svg>
+  </div>
+
+  <!-- lago + reflexos + trapiche -->
+  <div class="layer" data-depth="24">
+    <svg viewBox="0 0 1440 480" preserveAspectRatio="xMidYMax slice">
+      <rect class="water-l" x="-40" y="352" width="1560" height="128"/>
+      <!-- reflexos dos picos nevados -->
+      <g filter="url(#paint-soft)">
+        <path class="refl" d="M600 360 L640 400 L680 360 L700 370 L640 420 L580 370 Z"/>
+        <path class="refl" d="M440 365 L470 395 L505 365 L520 375 L470 415 L425 375 Z"/>
+        <path class="refl" d="M790 365 L820 395 L855 365 L868 374 L820 412 L776 374 Z"/>
+      </g>
+      <!-- caminho da lua na agua (noite) -->
+      <g class="moonpath">
+        <line x1="1050" y1="380" x2="1130" y2="380"/>
+        <line x1="1060" y1="395" x2="1120" y2="395"/>
+        <line x1="1055" y1="412" x2="1125" y2="412"/>
+        <line x1="1065" y1="432" x2="1115" y2="432"/>
+        <line x1="1070" y1="452" x2="1110" y2="452"/>
+      </g>
+      <!-- brilhos na agua -->
+      <g class="shimmer">
+        <line x1="180" y1="395" x2="330" y2="395"/>
+        <line x1="520" y1="415" x2="640" y2="415"/>
+        <line x1="760" y1="400" x2="905" y2="400"/>
+        <line x1="960" y1="440" x2="1120" y2="440"/>
+        <line x1="60"  y1="430" x2="170" y2="430"/>
+        <line x1="1200" y1="410" x2="1330" y2="410"/>
+      </g>
+      <!-- trapiche com telhado verde (como o da foto) -->
+      <g filter="url(#paint)">
+        <rect class="dock-w" x="140" y="368" width="70" height="8"/>
+        <rect class="dock-w" x="148" y="376" width="5" height="18"/>
+        <rect class="dock-w" x="198" y="376" width="5" height="18"/>
+        <rect class="dock-w" x="152" y="342" width="46" height="28"/>
+        <path class="dock-r" d="M146 344 L175 326 L204 344 Z"/>
+        <rect class="win" x="168" y="350" width="10" height="9"/>
+      </g>
+      <!-- canto inferior: rochas e pinheiros -->
+      <g filter="url(#paint)">
+        <path class="forest-n" d="M1180 480 L1230 430 L1310 445 L1390 425 L1480 440 L1480 480 Z"/>
+        <path class="forest-n" d="M1280 430 L1296 396 L1312 430 Z"/>
+        <path class="forest-n" d="M1320 438 L1340 396 L1360 438 Z"/>
+        <path class="forest-n" d="M1250 445 L1264 418 L1278 445 Z"/>
+        <path class="forest-n" d="M-40 480 L40 445 L120 458 L160 448 L160 480 Z"/>
+        <path class="forest-n" d="M60 452 L74 420 L88 452 Z"/>
+        <path class="forest-n" d="M20 458 L34 428 L48 458 Z"/>
+      </g>
+      <!-- textura de tela por cima de tudo -->
+      <rect width="1440" height="480" filter="url(#grain)"/>
+    </svg>
+  </div>
+
+  <!-- hidroaviao -->
+  <div class="plane">
+    <svg width="42" height="16" viewBox="0 0 42 16">
+      <rect class="plane-part" x="8" y="6" width="24" height="4" rx="2"/>
+      <path class="plane-part" d="M32 6 L40 2 L40 8 L32 9 Z"/>
+      <rect class="plane-part" x="16" y="0" width="12" height="3" rx="1.5"/>
+      <rect class="plane-part" x="14" y="11" width="16" height="2" rx="1"/>
+      <rect class="plane-part" x="16" y="10" width="2" height="2"/>
+      <rect class="plane-part" x="26" y="10" width="2" height="2"/>
+    </svg>
+  </div>
+
+  <canvas id="snow"></canvas>
+
+  <div class="scene-caption">
+    <span data-i18n="caption"></span>
+    <span class="caption-hint" data-i18n="captionHint"></span>
+  </div>
 </div>
 
 <script src="script.js"></script>
