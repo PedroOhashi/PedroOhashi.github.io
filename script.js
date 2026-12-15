@@ -402,9 +402,9 @@ if (scene) {
   }
 
   function avalanche() {
-    // esconde a dica pra sempre depois do primeiro clique
+    // esconde a dica ate o fim da visita — volta na proxima
     document.getElementById('click-hint')?.classList.add('gone');
-    localStorage.setItem('seenAv', '1');
+    sessionStorage.setItem('seenAv', '1');
     const r = scene.getBoundingClientRect();
     for (let i = 0; i < 240; i++) {
       const [nx, ny] = ridgePoint();
@@ -464,7 +464,7 @@ if (scene) {
 
   scene.addEventListener('click', avalanche);
   window.__avalanche = avalanche;
-  if (localStorage.getItem('seenAv') === '1') {
+  if (sessionStorage.getItem('seenAv') === '1') {
     document.getElementById('click-hint')?.classList.add('gone');
   }
 

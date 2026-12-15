@@ -3,18 +3,18 @@
    Todas as cores do site e da pintura vivem aqui.
    ============================================================ */
 :root {
-  --bg: #f7f6f2;
+  --bg: #f6f5ef;
   --text: #1a1a1a;
   --muted: #75726c;
   --accent: #2e684f;
-  --line: #e3e1da;
+  --line: #e0e2d8;
   --sel: #cfe8d8;
   --caption-on-scene: #ffffff;
 
-  /* ceu e agua */
-  --sky-top: #a9c8d9;
-  --sky-mid: #d8e5e8;
-  --water: #7d99a8;
+  /* ceu e agua — agua esmeralda estilo Burrard Inlet */
+  --sky-top: #a4c6cf;
+  --sky-mid: #d4e3dd;
+  --water: #6f968c;
 
   /* montanhas: floresta verde, neve so nos picos */
   --peak-base: #4a6b58;
@@ -26,7 +26,7 @@
 
   /* detalhes */
   --cloud: #f0f4f5;
-  --refl: #c3d5db;
+  --refl: #b4cdc0;
   --dock-wood: #6e5f4e;
   --dock-roof: #6f9e63;
   --win: transparent;
@@ -52,17 +52,17 @@
 /* chuva ou neve de dia */
 body.raining, body.snowing {
   --bg: #ecefee;
-  --sky-top: #8fa9b8;
-  --sky-mid: #b9c6c9;
+  --sky-top: #8fa9b0;
+  --sky-mid: #b8c6c0;
   --peak-base: #3f5f4e;
   --peak-sh: #33493d;
   --snow: #e6ecef;
   --snow-sh: #c3d0d8;
   --forest-far: #35503f;
   --forest-near: #273d32;
-  --water: #6f8a99;
+  --water: #648a80;
   --cloud: #d4dcdd;
-  --refl: #a9bfc8;
+  --refl: #9db8ab;
 }
 
 /* entardecer — paleta quente, sol baixo */
@@ -437,7 +437,7 @@ body.raining .ripples { opacity: 1; }
 /* pill "clique aqui" flutuando sobre os picos */
 .click-hint {
   position: absolute;
-  left: 50%; top: 24%;
+  left: 50%; top: 42%;
   transform: translateX(-50%);
   background: rgba(14, 22, 18, .82);
   color: #eef4ee;
