@@ -236,7 +236,7 @@ h1 { font-size: 26px; font-weight: 700; letter-spacing: -.02em; }
   position: relative;
   width: 270px; height: 398px;
   flex: none;
-  margin-top: 4px;
+  margin-top: -18px;
 }
 .wire {
   position: absolute; inset: 0;

@@ -402,9 +402,7 @@ if (scene) {
   }
 
   function avalanche() {
-    // esconde a dica ate o fim da visita — volta na proxima
     document.getElementById('click-hint')?.classList.add('gone');
-    sessionStorage.setItem('seenAv', '1');
     const r = scene.getBoundingClientRect();
     for (let i = 0; i < 240; i++) {
       const [nx, ny] = ridgePoint();
@@ -464,9 +462,6 @@ if (scene) {
 
   scene.addEventListener('click', avalanche);
   window.__avalanche = avalanche;
-  if (sessionStorage.getItem('seenAv') === '1') {
-    document.getElementById('click-hint')?.classList.add('gone');
-  }
 
   // ── vida noturna: vagalumes + estrelas cadentes ──
   const nightCv = document.getElementById('night');
