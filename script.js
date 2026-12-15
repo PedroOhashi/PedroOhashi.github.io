@@ -88,7 +88,7 @@ const I18N = {
         sub: 'Onde estudei e o que venho aprendendo.',
         html: `
           <div class="entry">
-            <span class="badge" data-icon="cap"></span>
+            <span class="badge"><img src="assets/cin.png" alt="CIn"></span>
             <div class="entry-main">
               <div class="entry-head">
                 <span class="title"><a href="https://portal.cin.ufpe.br/" target="_blank">CIn - UFPE</a> · Inteligência Artificial</span>
@@ -98,7 +98,7 @@ const I18N = {
             </div>
           </div>
           <div class="entry">
-            <span class="badge" data-icon="shield"></span>
+            <span class="badge"><img src="assets/greystone.png" alt="Greystone"></span>
             <div class="entry-main">
               <div class="entry-head">
                 <span class="title">Greystone College — Vancouver</span>
@@ -108,7 +108,7 @@ const I18N = {
             </div>
           </div>
           <div class="entry">
-            <span class="badge" data-icon="globe"></span>
+            <span class="badge"><img src="assets/ilsc.png" alt="ILSC"></span>
             <div class="entry-main">
               <div class="entry-head">
                 <span class="title">ILSC Education Group — Vancouver</span>
@@ -121,7 +121,7 @@ const I18N = {
     },
     previews: {
       cin: {
-        icon: 'cap',
+        img: 'assets/cin.png',
         name: 'CIn · UFPE',
         desc: 'Centro de Informática — uma das principais escolas de computação da América Latina.',
       },
@@ -214,7 +214,7 @@ const I18N = {
         sub: 'Where I studied and what I keep learning.',
         html: `
           <div class="entry">
-            <span class="badge" data-icon="cap"></span>
+            <span class="badge"><img src="assets/cin.png" alt="CIn"></span>
             <div class="entry-main">
               <div class="entry-head">
                 <span class="title"><a href="https://portal.cin.ufpe.br/" target="_blank">CIn - UFPE</a> · Artificial Intelligence</span>
@@ -224,7 +224,7 @@ const I18N = {
             </div>
           </div>
           <div class="entry">
-            <span class="badge" data-icon="shield"></span>
+            <span class="badge"><img src="assets/greystone.png" alt="Greystone"></span>
             <div class="entry-main">
               <div class="entry-head">
                 <span class="title">Greystone College — Vancouver</span>
@@ -234,7 +234,7 @@ const I18N = {
             </div>
           </div>
           <div class="entry">
-            <span class="badge" data-icon="globe"></span>
+            <span class="badge"><img src="assets/ilsc.png" alt="ILSC"></span>
             <div class="entry-main">
               <div class="entry-head">
                 <span class="title">ILSC Education Group — Vancouver</span>
@@ -247,7 +247,7 @@ const I18N = {
     },
     previews: {
       cin: {
-        icon: 'cap',
+        img: 'assets/cin.png',
         name: 'CIn · UFPE',
         desc: 'Informatics Center — one of the top computing schools in Latin America.',
       },
@@ -459,6 +459,21 @@ const scene = document.getElementById('scene');
 const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 if (scene) {
+  // altura do rodape: na home ela e medida; nas outras paginas fica fixa igual
+  if (PAGE === 'home') {
+    const saveH = () => sessionStorage.setItem('scene-h', scene.offsetHeight);
+    saveH();
+    addEventListener('resize', saveH);
+  } else {
+    scene.style.flex = 'none';
+    const fitScene = () => {
+      const h = +sessionStorage.getItem('scene-h');
+      scene.style.height = Math.max(190, h || Math.round(innerHeight * .34)) + 'px';
+    };
+    fitScene();
+    addEventListener('resize', fitScene);
+  }
+
   // parallax
   const layers = scene.querySelectorAll('.layer');
   if (!reduced) {
@@ -678,7 +693,7 @@ function showPreview(link) {
     document.body.appendChild(hoverCard);
   }
   hoverCard.innerHTML =
-    `<div class="hc-tile badge">${ICONS[data.icon] || ''}</div>` +
+    `<div class="hc-tile badge">${data.img ? `<img src="${data.img}" alt="">` : (ICONS[data.icon] || '')}</div>` +
     `<div class="hc-name">${data.name}</div>` +
     `<div class="hc-desc">${data.desc}</div>`;
   const r = link.getBoundingClientRect();
