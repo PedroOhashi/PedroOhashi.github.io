@@ -332,6 +332,36 @@ h1 { font-size: 26px; font-weight: 700; letter-spacing: -.02em; }
 .entry .points li { margin-bottom: 3px; }
 .entry .points li::marker { color: var(--line); }
 
+/* entradas expansíveis: clique abre detalhes */
+.entry.expandable { cursor: pointer; }
+.entry.expandable .title { display: inline-block; }
+.entry.expandable .title::after {
+  content: '›';
+  display: inline-block;
+  margin-left: 9px;
+  color: var(--muted);
+  font-weight: 400;
+  transition: transform .3s ease;
+}
+.entry.expandable.open .title::after { transform: rotate(90deg); }
+.entry .detail {
+  max-height: 0; opacity: 0;
+  overflow: hidden;
+  transition: max-height .45s ease, opacity .35s ease, margin .35s ease;
+}
+.entry.open .detail {
+  max-height: 600px; opacity: 1;
+  margin-top: 10px;
+}
+.detail p { color: var(--muted); font-size: 14px; }
+.detail p strong { color: var(--text); font-weight: 600; }
+.detail-img {
+  width: 100%; max-height: 240px;
+  object-fit: cover;
+  border-radius: 8px;
+  margin-top: 12px;
+}
+
 /* ── pintura vancouver (rodape full-bleed) ── */
 .scene {
   position: relative;

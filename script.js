@@ -11,11 +11,11 @@ const I18N = {
     loc: 'Recife, Brasil',
     bio: `
       <p>Sempre estou buscando me tornar a melhor versão de mim mesmo e buscando me inserir no mercado com o intuito de aprender e me desafiar cada vez mais.</p>
-      <p>Hoje sou estudante de Inteligência Artificial no <a href="https://portal.cin.ufpe.br/">CIn - UFPE</a>, onde <strong>posso inovar com soluções para o mercado e me conectar com pessoas boas todos os dias.</strong>. Antes disso, passei cinco meses em
-      <strong>Vancouver</strong>, onde estudei, aprendi inglês na marra e pude coonhecer uma das cidades que mais acolhem empresas de tecnologia do mundo.</p>`,
+      <p>Hoje sou estudante de Inteligência Artificial no <a href="https://portal.cin.ufpe.br/">CIn - UFPE</a>, onde <strong>posso inovar com soluções para o mercado e me conectar com pessoas boas todos os dias</strong>. Antes disso, passei cinco meses em
+      <strong>Vancouver</strong>, onde estudei, aprendi inglês na marra e pude conhecer uma das cidades que mais acolhem empresas de tecnologia do mundo.</p>`,
     social: `
       <a href="https://github.com/PedroOhashi" target="_blank">GitHub</a><span>·</span>
-      <a href="linkedin.com/in/pedro-ohashi-681938328" target="_blank">LinkedIn</a><span>·</span>
+      <a href="https://linkedin.com/in/pedro-ohashi-681938328" target="_blank">LinkedIn</a><span>·</span>
       <a href="mailto:ohashipedro30@gmail.com">email</a>`,
     tabs: [
       { key: 'work',     label: 'Trabalho', hint: 'T', href: 'work.html' },
@@ -28,59 +28,53 @@ const I18N = {
         title: 'Trabalho',
         html: `
           <div class="entry">
-            <span class="years">2024 — hoje</span>
-            <div class="title"><a href="#">Empresa X</a> · Engenheiro de Software</div>
-            <div class="desc">Contexto do time e do produto em uma linha.</div>
-            <ul class="points">
-              <li>Resultado ou sistema importante que você construiu — <strong>métrica em negrito</strong></li>
-              <li>Decisão técnica relevante que você liderou</li>
-              <li>Impacto no negócio ou no time</li>
-            </ul>
-          </div>
-          <div class="entry">
-            <span class="years">2022 — 2024</span>
-            <div class="title"><a href="#">Empresa Y</a> · Desenvolvedor</div>
-            <div class="desc">Um projeto do <strong>0 → 1</strong>, squad que você liderou.</div>
-            <ul class="points">
-              <li>O que era o produto e o que você entregou</li>
-              <li>Resultado — <strong>R$, usuários, tempo economizado</strong></li>
-            </ul>
+            <span class="years">trabalho voluntário · 4 meses</span>
+            <div class="title">Lar dos Idosos — Belo Jardim, PE</div>
+            <div class="desc">Ajudei com <strong>doações e cuidados aos idosos</strong> no lar de idosos de Belo Jardim, Pernambuco.</div>
           </div>`,
       },
       projects: {
         title: 'Projetos',
         html: `
-          <div class="entry">
-            <div class="title"><a href="#">nome-do-projeto</a></div>
-            <div class="desc">Uma linha sobre o que faz e por que é legal.</div>
-            <ul class="points">
-              <li>Stack ou decisão técnica interessante</li>
-              <li>O que aprendeu ou o resultado</li>
-            </ul>
+          <div class="entry expandable">
+            <div class="title">Sistema Agroflorestal — FACEPE</div>
+            <div class="desc">Irrigação automatizada por umidade do solo com Arduino. <strong>6 meses</strong> de desenvolvimento apoiando comunidades locais.</div>
+            <div class="detail">
+              <p>Projeto realizado em parceria com a <strong>FACEPE</strong>, que financiou e auxiliou todo o desenvolvimento. Sensores de umidade do solo acionam a bomba d'água e desligam automaticamente ao atingir o nível ideal — <strong>6 meses</strong> até a integração completa numa grande área, com os primeiros alimentos colhidos já apoiando comunidades locais.</p>
+            </div>
           </div>
-          <div class="entry">
-            <div class="title"><a href="#">outro-projeto</a></div>
-            <div class="desc">Ferramenta, app ou experimento — <strong>o que ele resolve</strong>.</div>
+          <div class="entry expandable">
+            <div class="title">Esteira Seletora de Materiais</div>
+            <div class="desc">Esteira com Arduino que separa materiais pela <strong>cor</strong> — Instituto Conceição Moura.</div>
+            <div class="detail">
+              <p>Desenvolvida em parceria com o <strong>Instituto Conceição Moura</strong> e apresentada no <strong>Jardim Digital</strong> e no <strong>Armazém da Criatividade</strong>, em Caruaru–PE.</p>
+            </div>
+          </div>
+          <div class="entry expandable">
+            <div class="title">Otto — o robô que dança Michael Jackson</div>
+            <div class="desc">Robô dançante feito com <strong>Arduino, C++ e MDF</strong> cortado a laser.</div>
+            <div class="detail">
+              <p>Quando a engenharia encontra o Rei do Pop: um robô Otto que dança Michael Jackson. Programação em C++, carcaça modelada e cortada a laser em MDF — robótica aplicada na prática, com bastante diversão no caminho.</p>
+            </div>
           </div>`,
       },
       studies: {
         title: 'Estudos',
         html: `
           <div class="entry">
-            <span class="years">2020 — 2024</span>
-            <div class="title"><a href="#">Sua Universidade</a></div>
-            <div class="desc">Curso e contexto.</div>
-            <ul class="points">
-              <li>TCC, prêmio ou iniciação científica — <strong>destaque</strong></li>
-            </ul>
+            <span class="years">cursando</span>
+            <div class="title"><a href="https://portal.cin.ufpe.br/" target="_blank">CIn - UFPE</a> · Inteligência Artificial</div>
+            <div class="desc">Centro de Informática da Universidade Federal de Pernambuco.</div>
           </div>
           <div class="entry">
-            <span class="years">2023</span>
-            <div class="title">Intercâmbio — Vancouver, Canadá</div>
-            <div class="desc">Escola ou programa de intercâmbio.</div>
-            <ul class="points">
-              <li>O que estudou e o que viveu — <strong>o ano que mudou tudo</strong></li>
-            </ul>
+            <span class="years">1 mês · Vancouver, Canadá</span>
+            <div class="title">Greystone College</div>
+            <div class="desc"><strong>Technology & Cybersecurity with AI</strong> — curso durante o intercâmbio.</div>
+          </div>
+          <div class="entry">
+            <span class="years">Vancouver, Canadá</span>
+            <div class="title">ILSC Education Group</div>
+            <div class="desc">Inglês intensivo — certificado <strong>B2+ (intermediário avançado)</strong>.</div>
           </div>`,
       },
     },
@@ -90,19 +84,17 @@ const I18N = {
   en: {
     rain: 'rain',
     snowLabel: 'snow',
-    role: 'Software Engineer',
-    loc: 'São Paulo, Brazil',
+    role: 'AI Student',
+    loc: 'Recife, Brazil',
     bio: `
-      <p>Every day I try to become a better version of myself — more ambitious and more humble,
-      surrounded by good people who know more than me.</p>
-      <p>Today I'm a software engineer at <a href="#">Company X</a>, where <strong>I built
-      systems processing millions of events a day</strong>. Before that, I spent a year in
-      <strong>Vancouver</strong> — where I studied, learned English the hard way and found out
-      even the rain can be beautiful.</p>`,
+      <p>I'm always looking to become the best version of myself — breaking into the market
+      to learn and challenge myself more every day.</p>
+      <p>Today I'm an Artificial Intelligence undergraduate at <a href="https://portal.cin.ufpe.br/">CIn - UFPE</a>, where <strong>I get to innovate with real-world solutions and connect with good people daily</strong>. Before that, I spent five months in
+      <strong>Vancouver</strong>, where I studied, learned English the hard way and got to experience one of the most tech-friendly cities in the world.</p>`,
     social: `
       <a href="https://github.com/PedroOhashi" target="_blank">GitHub</a><span>·</span>
-      <a href="#" target="_blank">LinkedIn</a><span>·</span>
-      <a href="mailto:your@email.com">email</a>`,
+      <a href="https://linkedin.com/in/pedro-ohashi-681938328" target="_blank">LinkedIn</a><span>·</span>
+      <a href="mailto:ohashipedro30@gmail.com">email</a>`,
     tabs: [
       { key: 'work',     label: 'Work',     hint: 'W', href: 'work.html' },
       { key: 'projects', label: 'Projects', hint: 'P', href: 'projects.html' },
@@ -114,59 +106,53 @@ const I18N = {
         title: 'Work',
         html: `
           <div class="entry">
-            <span class="years">2024 — now</span>
-            <div class="title"><a href="#">Company X</a> · Software Engineer</div>
-            <div class="desc">One line of team and product context.</div>
-            <ul class="points">
-              <li>Key system or result you built — <strong>metric in bold</strong></li>
-              <li>A relevant technical decision you led</li>
-              <li>Impact on the business or the team</li>
-            </ul>
-          </div>
-          <div class="entry">
-            <span class="years">2022 — 2024</span>
-            <div class="title"><a href="#">Company Y</a> · Developer</div>
-            <div class="desc">A <strong>0 → 1</strong> product, a squad you led.</div>
-            <ul class="points">
-              <li>What the product was and what you shipped</li>
-              <li>Outcome — <strong>revenue, users, time saved</strong></li>
-            </ul>
+            <span class="years">volunteer work · 4 months</span>
+            <div class="title">Elderly Care Home — Belo Jardim, PE</div>
+            <div class="desc">Helped with <strong>donations and elderly care</strong> at the care home in Belo Jardim, Pernambuco.</div>
           </div>`,
       },
       projects: {
         title: 'Projects',
         html: `
-          <div class="entry">
-            <div class="title"><a href="#">project-name</a></div>
-            <div class="desc">One line on what it does and why it's cool.</div>
-            <ul class="points">
-              <li>Stack or interesting technical decision</li>
-              <li>What you learned or the outcome</li>
-            </ul>
+          <div class="entry expandable">
+            <div class="title">Agroforestry System — FACEPE</div>
+            <div class="desc">Soil-moisture-based automated irrigation built with Arduino. <strong>6 months</strong> of development supporting local communities.</div>
+            <div class="detail">
+              <p>A project carried out in partnership with <strong>FACEPE</strong>, which funded and supported the whole build. Soil-moisture sensors trigger the water pump and shut it off automatically once the ideal level is reached — <strong>6 months</strong> to full integration across a large area, with the first harvests already supporting local communities.</p>
+            </div>
           </div>
-          <div class="entry">
-            <div class="title"><a href="#">another-project</a></div>
-            <div class="desc">Tool, app or experiment — <strong>what it solves</strong>.</div>
+          <div class="entry expandable">
+            <div class="title">Color-Sorting Conveyor</div>
+            <div class="desc">Arduino-powered conveyor that sorts materials by <strong>color</strong> — Instituto Conceição Moura.</div>
+            <div class="detail">
+              <p>Built in partnership with <strong>Instituto Conceição Moura</strong> and showcased at <strong>Jardim Digital</strong> and <strong>Armazém da Criatividade</strong> in Caruaru, PE.</p>
+            </div>
+          </div>
+          <div class="entry expandable">
+            <div class="title">Otto — the robot that dances Michael Jackson</div>
+            <div class="desc">A dancing robot built with <strong>Arduino, C++ and laser-cut MDF</strong>.</div>
+            <div class="detail">
+              <p>When engineering meets the King of Pop: an Otto robot dancing Michael Jackson. C++ programming, MDF shell designed and laser-cut — hands-on robotics with plenty of fun along the way.</p>
+            </div>
           </div>`,
       },
       studies: {
         title: 'Studies',
         html: `
           <div class="entry">
-            <span class="years">2020 — 2024</span>
-            <div class="title"><a href="#">Your University</a></div>
-            <div class="desc">Degree and context.</div>
-            <ul class="points">
-              <li>Thesis, award or research — <strong>highlight</strong></li>
-            </ul>
+            <span class="years">ongoing</span>
+            <div class="title"><a href="https://portal.cin.ufpe.br/" target="_blank">CIn - UFPE</a> · Artificial Intelligence</div>
+            <div class="desc">Informatics Center at the Federal University of Pernambuco.</div>
           </div>
           <div class="entry">
-            <span class="years">2023</span>
-            <div class="title">Exchange year — Vancouver, Canada</div>
-            <div class="desc">School or exchange program.</div>
-            <ul class="points">
-              <li>What you studied and lived — <strong>the year that changed everything</strong></li>
-            </ul>
+            <span class="years">1 month · Vancouver, Canada</span>
+            <div class="title">Greystone College</div>
+            <div class="desc"><strong>Technology & Cybersecurity with AI</strong> — exchange program course.</div>
+          </div>
+          <div class="entry">
+            <span class="years">Vancouver, Canada</span>
+            <div class="title">ILSC Education Group</div>
+            <div class="desc">Intensive English — <strong>B2+ (upper-intermediate)</strong> certificate.</div>
           </div>`,
       },
     },
@@ -552,6 +538,13 @@ if (scene) {
     pageEl.style.transform = `translateY(${p * -22}px)`;
   }, { passive: true });
 }
+
+/* ============ entradas expansíveis (páginas internas) ============ */
+document.addEventListener('click', e => {
+  const entry = e.target.closest('.entry.expandable');
+  if (!entry || e.target.closest('a')) return;
+  entry.classList.toggle('open');
+});
 
 /* ============ teclado ============ */
 addEventListener('keydown', e => {
