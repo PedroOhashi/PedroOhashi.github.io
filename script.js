@@ -9,8 +9,6 @@ const I18N = {
     snowLabel: 'neve',
     role: 'Engenheiro de Software',
     loc: 'São Paulo, Brasil',
-    chapter: 'um capítulo da minha vida → Vancouver, Canadá',
-    ticketMeta: 'a melhor decisão que já tomei',
     bio: `
       <p>Todos os dias eu tento virar uma versão melhor de mim — mais ambicioso e mais humilde,
       cercado de gente boa que sabe mais do que eu.</p>
@@ -97,8 +95,6 @@ const I18N = {
     snowLabel: 'snow',
     role: 'Software Engineer',
     loc: 'São Paulo, Brazil',
-    chapter: 'a chapter of my life → Vancouver, Canada',
-    ticketMeta: 'the best decision I ever made',
     bio: `
       <p>Every day I try to become a better version of myself — more ambitious and more humble,
       surrounded by good people who know more than me.</p>
@@ -549,6 +545,14 @@ if (scene) {
   }
   tickVan();
   setInterval(tickVan, 30000);
+
+  // ── fade fluido: texto some suavemente conforme a pintura chega ──
+  const pageEl = document.querySelector('.page');
+  addEventListener('scroll', () => {
+    const p = Math.min(1, scrollY / (innerHeight * .55));
+    pageEl.style.opacity = 1 - p * .78;
+    pageEl.style.transform = `translateY(${p * -22}px)`;
+  }, { passive: true });
 }
 
 /* ============ teclado ============ */

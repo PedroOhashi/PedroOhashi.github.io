@@ -10,7 +10,6 @@
   --line: #e3e1da;
   --sel: #cfe3e8;
   --caption-on-scene: #ffffff;
-  --ticket-bg: #fbfaf7;
 
   /* ceu e agua */
   --sky-top: #a9c8d9;
@@ -74,7 +73,6 @@ html.dusk {
   --accent: #c96f4a;
   --line: #e5d6c4;
   --sel: #f0d9c0;
-  --ticket-bg: #fdf8ee;
 
   --sky-top: #c98890;
   --sky-mid: #f0b98a;
@@ -121,7 +119,6 @@ html.dark {
   --line: #2a3138;
   --sel: #1e3a45;
   --caption-on-scene: #e8e6e1;
-  --ticket-bg: #18222a;
 
   --sky-top: #0a1420;
   --sky-mid: #12222f;
@@ -216,50 +213,66 @@ html.dark #btn-theme svg { transform: rotate(180deg); }
 }
 
 /* ── hero ── */
+.name-row { display: flex; align-items: center; gap: 14px; }
+.profile {
+  width: 46px; height: 46px;
+  border-radius: 50%;
+  object-fit: cover;
+  object-position: 50% 32%;
+  border: 2px solid var(--line);
+}
 h1 { font-size: 26px; font-weight: 700; letter-spacing: -.02em; }
-.role { color: var(--muted); margin-bottom: 28px; }
+.role { color: var(--muted); margin-bottom: 34px; }
 .role .sep { margin: 0 8px; color: var(--line); }
 
-/* linha vancouver + boarding pass escondido */
-.chapter {
-  position: relative;
-  color: var(--accent);
-  font-size: 14px;
-  margin-bottom: 28px;
-  display: inline-flex; align-items: center; gap: 8px;
-  cursor: default;
+/* bio + mural de fotos lado a lado */
+.bio-row {
+  display: flex; gap: 42px; align-items: flex-start;
+  margin-bottom: 26px;
 }
-.chapter svg { flex: none; }
-.boarding {
-  position: absolute; left: -6px; bottom: calc(100% + 10px);
-  background: var(--ticket-bg);
-  border: 1px solid var(--line);
-  border-radius: 8px;
-  padding: 9px 14px;
-  font-size: 12px; line-height: 1.5;
-  color: var(--text);
-  white-space: nowrap;
-  opacity: 0; transform: translateY(4px);
-  transition: opacity .25s ease, transform .25s ease;
-  pointer-events: none;
-  box-shadow: 0 6px 24px rgba(0,0,0,.08);
-  z-index: 10;
-}
-.boarding .route {
-  font-weight: 700; letter-spacing: .04em;
-  display: flex; align-items: center; gap: 8px;
-}
-.boarding .route .plane-ic { color: var(--accent); }
-.boarding .meta { color: var(--muted); font-size: 11px; margin-top: 2px; }
-.boarding::after { /* perfuração de bilhete */
-  content: '';
-  position: absolute; left: 8px; right: 8px; top: 30px;
-  border-top: 1px dashed var(--line);
-}
-.boarding .meta { padding-top: 6px; }
-.chapter:hover .boarding { opacity: 1; transform: none; }
+.bio { flex: 1; min-width: 0; }
 
-.bio { margin-bottom: 26px; max-width: 560px; }
+.mural {
+  position: relative;
+  width: 190px; height: 280px;
+  flex: none;
+  margin-top: 4px;
+}
+.wire {
+  position: absolute; inset: 0;
+  width: 100%; height: 100%;
+}
+.wire path {
+  stroke: var(--muted); stroke-width: 1.3;
+  opacity: .55;
+}
+.ph {
+  position: absolute;
+  width: 80px; height: 102px;
+  object-fit: cover;
+  background: #fdfcf9;
+  border: 4px solid #fdfcf9;
+  border-bottom-width: 10px;
+  border-radius: 2px;
+  box-shadow: 0 3px 10px rgba(20,30,40,.18);
+  transition: transform .35s ease, box-shadow .35s ease;
+}
+.ph::before { /* pregador */
+  content: '';
+  position: absolute; top: -8px; left: 50%;
+  width: 5px; height: 9px;
+  transform: translateX(-50%);
+  background: var(--accent);
+  border-radius: 2px;
+}
+.ph:hover {
+  transform: rotate(0deg) scale(1.06);
+  box-shadow: 0 8px 22px rgba(20,30,40,.28);
+  z-index: 3;
+}
+.p1 { left: 8px;  top: 0;   transform: rotate(-5deg); }
+.p2 { right: 6px; top: 90px;  transform: rotate(4.5deg); }
+.p3 { left: 22px; top: 182px; transform: rotate(-3deg); }
 .bio p + p { margin-top: 14px; }
 .bio strong { font-weight: 600; }
 .bio a { color: var(--text); text-decoration-color: var(--line); text-underline-offset: 3px; }
@@ -328,6 +341,9 @@ h1 { font-size: 26px; font-weight: 700; letter-spacing: -.02em; }
     var(--water) 52.2%,
     var(--water) 100%);
   transition: background .8s ease;
+  /* topo da pintura derrete no fundo da pagina — efeito fluido */
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 70px);
+          mask-image: linear-gradient(to bottom, transparent 0, #000 70px);
 }
 .scene.shake { animation: shake .5s ease; }
 @keyframes shake {
@@ -445,7 +461,8 @@ body.raining #rain, body.snowing #rain { opacity: 1; }
   .topbar { margin-bottom: 52px; }
   h1 { font-size: 22px; }
   .scene { height: 280px; }
-  .boarding { left: 0; }
+  .bio-row { flex-direction: column; gap: 30px; }
+  .mural { margin: 0 auto; }
 }
 @media (prefers-reduced-motion: reduce) {
   .plane, .seabus { animation: none; }
