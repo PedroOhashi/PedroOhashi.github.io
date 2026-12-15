@@ -1,0 +1,269 @@
+/* ============================================================
+   TEMA — todas as cores do site e da cena vivem aqui.
+   Claro = Vancouver de dia · Escuro = Vancouver de noite
+   ============================================================ */
+:root {
+  --bg: #f7f6f2;
+  --bg-scene-top: #eef0ee;
+  --bg-scene-mid: #dde5e6;
+  --text: #1a1a1a;
+  --muted: #75726c;
+  --accent: #2b6777;
+  --line: #e3e1da;
+  --sel: #cfe3e8;
+
+  /* cena */
+  --m-far: #ccd8de;
+  --m-near: #a7bcc7;
+  --water: #a8bfcb;
+  --bld: #24414f;
+  --sails-fill: #eef2f3;
+  --sails-stroke: #24414f;
+  --moon: transparent;
+  --moon-halo: transparent;
+  --stars: transparent;
+  --win: transparent;
+  --shimmer: #ffffff;
+  --shimmer-op: .35;
+  --refl: transparent;
+  --dome: #24414f;
+  --rain-color: 110, 140, 160;
+}
+
+/* chuva de dia */
+body.raining {
+  --bg: #ecefee;
+  --bg-scene-top: #dfe5e4;
+  --bg-scene-mid: #ccd6d7;
+  --m-far: #b9c8cf;
+  --m-near: #93a9b4;
+  --water: #92aab7;
+}
+
+/* noite */
+html.dark {
+  --bg: #10161b;
+  --bg-scene-top: #0e1a24;
+  --bg-scene-mid: #12232f;
+  --text: #e8e6e1;
+  --muted: #8a8d90;
+  --accent: #7fb4c4;
+  --line: #2a3138;
+  --sel: #1e3a45;
+
+  --m-far: #16222c;
+  --m-near: #101c25;
+  --water: #0e1c26;
+  --bld: #060d13;
+  --sails-fill: #1d2f3a;
+  --sails-stroke: #35505f;
+  --moon: #e8e3d0;
+  --moon-halo: rgba(232, 227, 208, .06);
+  --stars: #c8d2d8;
+  --win: #f0c46e;
+  --shimmer: #f0c46e;
+  --shimmer-op: .12;
+  --refl: #f0c46e;
+  --dome: #0a141c;
+  --rain-color: 170, 195, 215;
+}
+
+/* noite + chuva */
+html.dark body.raining {
+  --bg: #0d1318;
+  --bg-scene-top: #0a151d;
+  --water: #0b1822;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html { -webkit-font-smoothing: antialiased; }
+body {
+  font-family: 'Inter', -apple-system, system-ui, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.65;
+  font-size: 15.5px;
+  transition: background .6s ease, color .6s ease;
+}
+::selection { background: var(--sel); }
+
+.page {
+  max-width: 620px;
+  margin: 0 auto;
+  padding: 56px 24px 0;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* ── barra superior ── */
+.topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 72px;
+  font-size: 13px;
+}
+.brand { font-weight: 600; letter-spacing: -.01em; }
+.controls { display: flex; gap: 18px; align-items: center; color: var(--muted); }
+.controls button {
+  background: none; border: none; cursor: pointer;
+  font: inherit; color: var(--muted); padding: 2px 0;
+  display: inline-flex; align-items: center;
+  transition: color .2s;
+}
+.controls button:hover { color: var(--text); }
+.controls .active { color: var(--text); font-weight: 600; }
+.lang { display: flex; gap: 4px; }
+.lang .sep { color: var(--line); }
+#btn-theme svg { transition: transform .4s ease; }
+html.dark #btn-theme svg { transform: rotate(180deg); }
+.key-hint {
+  font-size: 10.5px; color: var(--muted);
+  border: 1px solid var(--line); border-radius: 4px;
+  padding: 0 4px; margin-left: 5px; line-height: 1.4;
+}
+
+/* ── hero ── */
+h1 { font-size: 26px; font-weight: 700; letter-spacing: -.02em; }
+.role { color: var(--muted); margin-bottom: 28px; }
+.role .sep { margin: 0 8px; color: var(--line); }
+.chapter {
+  color: var(--accent);
+  font-size: 14px;
+  margin-bottom: 28px;
+  display: flex; align-items: center; gap: 8px;
+}
+.chapter svg { flex: none; }
+.bio { margin-bottom: 26px; max-width: 560px; }
+.bio p + p { margin-top: 14px; }
+.bio strong { font-weight: 600; }
+.bio a { color: var(--text); text-decoration-color: var(--line); text-underline-offset: 3px; }
+.bio a:hover { text-decoration-color: var(--text); }
+.social { margin-bottom: 64px; }
+.social a {
+  color: var(--text); text-decoration: none;
+  border-bottom: 1px solid var(--line);
+  padding-bottom: 1px;
+  transition: border-color .2s;
+}
+.social a:hover { border-color: var(--text); }
+.social span { color: var(--line); margin: 0 10px; }
+
+/* ── abas ── */
+.tabs { display: flex; gap: 26px; margin-bottom: 30px; }
+.tab {
+  background: none; border: none; cursor: pointer;
+  font: inherit; font-size: 15.5px;
+  color: var(--muted); padding: 0 0 3px;
+  border-bottom: 2px solid transparent;
+  transition: color .2s, border-color .2s;
+}
+.tab b { font-weight: 600; color: var(--accent); margin-right: 2px; }
+.tab:hover { color: var(--text); }
+.tab.active { color: var(--text); border-bottom-color: var(--text); }
+
+/* ── paineis ── */
+.panel { display: none; margin-bottom: 56px; min-height: 220px; }
+.panel.active { display: block; animation: rise .35s ease; }
+@keyframes rise {
+  from { opacity: 0; transform: translateY(8px); }
+  to   { opacity: 1; transform: none; }
+}
+.entry { margin-bottom: 26px; }
+.entry .years {
+  color: var(--muted); font-size: 13px;
+  display: block; margin-bottom: 2px;
+  font-variant-numeric: tabular-nums;
+}
+.entry .title { font-weight: 600; }
+.entry .title a {
+  color: inherit; text-decoration: none;
+  border-bottom: 1px solid var(--line);
+}
+.entry .title a:hover { border-color: var(--text); }
+.entry .desc { color: var(--muted); font-size: 14.5px; }
+.entry .desc strong { color: var(--text); font-weight: 600; }
+
+/* ── cena vancouver ── */
+.scene-wrap { margin-top: auto; }
+.scene {
+  position: relative;
+  height: 330px;
+  overflow: hidden;
+  border-radius: 10px 10px 0 0;
+  background: linear-gradient(to bottom,
+    var(--bg-scene-top) 0%,
+    var(--bg-scene-mid) 55%,
+    var(--water) 55.2%,
+    var(--water) 100%);
+  transition: background .8s ease;
+}
+.layer {
+  position: absolute; bottom: 0; left: -4%;
+  width: 108%; height: 100%;
+  will-change: transform;
+}
+.layer svg { width: 100%; height: 100%; display: block; }
+
+.m-far    { fill: var(--m-far);    transition: fill .8s ease; }
+.m-near   { fill: var(--m-near);   transition: fill .8s ease; }
+.bld      { fill: var(--bld);      transition: fill .8s ease; }
+.dome     { fill: var(--dome);     transition: fill .8s ease; }
+.moon     { fill: var(--moon);     transition: fill .8s ease; }
+.moon-halo{ fill: var(--moon-halo);transition: fill .8s ease; }
+.stars circle { fill: var(--stars);transition: fill .8s ease; }
+.win rect { fill: var(--win);      transition: fill .8s ease; }
+.trees *  { fill: var(--bld); opacity: .85; }
+.sails path {
+  fill: var(--sails-fill);
+  stroke: var(--sails-stroke);
+  stroke-width: 1.5;
+  transition: fill .8s ease, stroke .8s ease;
+}
+.shimmer line { stroke: var(--shimmer); stroke-width: 1.4; opacity: var(--shimmer-op); }
+.refl line    { stroke: var(--refl);    stroke-width: 1.4; opacity: .35; }
+.plane-part   { fill: var(--bld); }
+
+.plane {
+  position: absolute; top: 18%; left: 0;
+  animation: fly 42s linear infinite;
+  opacity: .55;
+}
+@keyframes fly {
+  from { transform: translateX(-80px); }
+  to   { transform: translateX(calc(100vw + 80px)); }
+}
+.caption {
+  color: var(--muted);
+  font-size: 13px;
+  padding: 14px 2px 26px;
+  display: flex; justify-content: space-between;
+}
+
+/* ── chuva ── */
+#rain {
+  position: fixed; inset: 0;
+  pointer-events: none;
+  z-index: 40;
+  opacity: 0;
+  transition: opacity 1.2s ease;
+}
+body.raining #rain { opacity: 1; }
+
+footer {
+  color: var(--muted); font-size: 12.5px;
+  padding: 0 2px 20px;
+  display: flex; justify-content: space-between;
+}
+
+@media (max-width: 560px) {
+  .page { padding-top: 36px; }
+  .topbar { margin-bottom: 52px; }
+  h1 { font-size: 22px; }
+  .scene { height: 260px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .plane { animation: none; display: none; }
+  .panel.active { animation: none; }
+}
