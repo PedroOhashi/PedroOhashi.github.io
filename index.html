@@ -224,17 +224,24 @@
         <line x1="60"  y1="430" x2="170" y2="430"/>
         <line x1="1200" y1="410" x2="1330" y2="410"/>
       </g>
-      <!-- seabus: a balsa de vancouver -->
+      <!-- seabus: casco azul, faixa amarela, cabine branca com janelas -->
       <g class="seabus">
-        <text class="boat-label" x="-2" y="394">SeaBus</text>
-        <g class="boat-parts">
-          <path d="M0 412 L6 405 L40 405 L46 412 Z"/>
-          <rect x="10" y="398" width="24" height="7" rx="1.5"/>
+        <rect class="bmast" x="30" y="384" width="1.5" height="9"/>
+        <rect class="bmast" x="25" y="383" width="11" height="1.8" rx=".9"/>
+        <rect class="bcab" x="8" y="391" width="46" height="3"/>
+        <rect class="bcab" x="10" y="394" width="42" height="6" rx="1.5"/>
+        <g class="bwin">
+          <rect x="13"   y="395.5" width="4" height="3.4" rx=".6"/>
+          <rect x="19.5" y="395.5" width="4" height="3.4" rx=".6"/>
+          <rect x="26"   y="395.5" width="4" height="3.4" rx=".6"/>
+          <rect x="32.5" y="395.5" width="4" height="3.4" rx=".6"/>
+          <rect x="39"   y="395.5" width="4" height="3.4" rx=".6"/>
+          <rect x="45.5" y="395.5" width="4" height="3.4" rx=".6"/>
         </g>
-        <rect class="win" x="13" y="400" width="4" height="3"/>
-        <rect class="win" x="20" y="400" width="4" height="3"/>
-        <rect class="win" x="27" y="400" width="4" height="3"/>
-        <line class="refl" x1="-30" y1="413" x2="-4" y2="413" opacity=".5"/>
+        <rect class="bband" x="6" y="400" width="50" height="2.6"/>
+        <path class="bhull" d="M4 402.5 L9 413 L53 413 L58 402.5 Z"/>
+        <line class="refl" x1="-34" y1="410" x2="-6" y2="410" opacity=".5"/>
+        <line class="refl" x1="-24" y1="414" x2="-6" y2="414" opacity=".35"/>
       </g>
       <!-- trapiche com telhado verde -->
       <g filter="url(#paint)">

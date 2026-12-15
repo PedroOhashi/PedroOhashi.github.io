@@ -41,6 +41,11 @@
   --climber: #c4452f;
   --plane-c: #37505f;
   --boat: #2e4450;
+  --boat-hull: #1f5f8e;
+  --boat-cabin: #f0ece0;
+  --boat-band: #e3c25f;
+  --boat-win: #22333f;
+  --boat-mast: #3a4a56;
   --swirl: rgba(255,255,255,.5);
   --rain-color: 110, 140, 160;
 }
@@ -93,6 +98,11 @@ html.dusk {
   --climber: #e06a4a;
   --plane-c: #4a3c50;
   --boat: #3a3244;
+  --boat-hull: #1a4e74;
+  --boat-cabin: #e5ddcd;
+  --boat-band: #d8b45f;
+  --boat-win: #3a3040;
+  --boat-mast: #4a3c50;
   --swirl: rgba(247,217,184,.55);
   --rain-color: 140, 120, 130;
 }
@@ -136,6 +146,11 @@ html.dark {
   --climber: #e06a4a;
   --plane-c: #0e1a24;
   --boat: #050b10;
+  --boat-hull: #12314a;
+  --boat-cabin: #b9c0c6;
+  --boat-band: #a8914e;
+  --boat-win: #f0c46e;
+  --boat-mast: #0a141c;
   --swirl: rgba(207,224,232,.6);
   --rain-color: 170, 195, 215;
 }
@@ -354,14 +369,11 @@ h1 { font-size: 26px; font-weight: 700; letter-spacing: -.02em; }
 .plane-part { fill: var(--plane-c); transition: fill .8s ease; }
 .boat-parts * { fill: var(--boat); transition: fill .8s ease; }
 .swirls path { stroke: var(--swirl); transition: stroke .8s ease; }
-.boat-label {
-  font-size: 8.5px; font-style: italic;
-  letter-spacing: .08em;
-  fill: var(--caption-on-scene);
-  opacity: .85;
-  paint-order: stroke;
-  stroke: rgba(10,20,28,.3); stroke-width: 2px;
-}
+.bhull { fill: var(--boat-hull); transition: fill .8s ease; }
+.bcab  { fill: var(--boat-cabin); transition: fill .8s ease; }
+.bband { fill: var(--boat-band); transition: fill .8s ease; }
+.bwin rect { fill: var(--boat-win); transition: fill .8s ease; }
+.bmast { fill: var(--boat-mast); transition: fill .8s ease; }
 
 /* hidroaviao cruzando o ceu */
 .plane {
