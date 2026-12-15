@@ -12,7 +12,8 @@ const I18N = {
     bio: `
       <p>Sempre estou buscando me tornar a melhor versão de mim mesmo e buscando me inserir no mercado com o intuito de aprender e me desafiar cada vez mais.</p>
       <p>Hoje sou estudante de Inteligência Artificial no <a href="https://portal.cin.ufpe.br/" data-preview="cin">CIn - UFPE</a>, onde <strong>posso inovar com soluções para o mercado e me conectar com pessoas boas todos os dias</strong>. Antes disso, passei cinco meses em
-      <strong>Vancouver</strong>, onde estudei, aprendi inglês na marra e pude conhecer uma das cidades que mais acolhem empresas de tecnologia do mundo.</p>`,
+      <strong>Vancouver</strong>, onde estudei, aprendi inglês na marra e pude conhecer uma das cidades que mais acolhem empresas de tecnologia do mundo.</p>
+      <p>Sou apaixonado por projetos, Inteligência Artificial e Banco de Dados. Estou em busca de um emprego onde eu possa oferecer minhas <strong>experiências em projetos, intercâmbio</strong> e muito conhecimento técnico em <strong>full-stack e banco de dados</strong> — além, é claro, de <strong>soft skills</strong> como liderança de projetos e comunicação.</p>`,
     social: `
       <a href="https://github.com/PedroOhashi" target="_blank">GitHub</a><span>·</span>
       <a href="https://linkedin.com/in/pedro-ohashi-681938328" target="_blank">LinkedIn</a><span>·</span>
@@ -152,7 +153,8 @@ const I18N = {
       <p>I'm always looking to become the best version of myself — breaking into the market
       to learn and challenge myself more every day.</p>
       <p>Today I'm an Artificial Intelligence undergraduate at <a href="https://portal.cin.ufpe.br/" data-preview="cin">CIn - UFPE</a>, where <strong>I get to innovate with real-world solutions and connect with good people daily</strong>. Before that, I spent five months in
-      <strong>Vancouver</strong>, where I studied, learned English the hard way and got to experience one of the most tech-friendly cities in the world.</p>`,
+      <strong>Vancouver</strong>, where I studied, learned English the hard way and got to experience one of the most tech-friendly cities in the world.</p>
+      <p>I'm passionate about projects, Artificial Intelligence and Databases. I'm looking for a job where I can offer what I've built through my <strong>project experience and exchange program</strong> — deep technical knowledge in <strong>full-stack and databases</strong>, plus, of course, <strong>soft skills</strong> like project leadership and communication.</p>`,
     social: `
       <a href="https://github.com/PedroOhashi" target="_blank">GitHub</a><span>·</span>
       <a href="https://linkedin.com/in/pedro-ohashi-681938328" target="_blank">LinkedIn</a><span>·</span>
@@ -426,38 +428,6 @@ function drawWeather(t) {
   rafId = requestAnimationFrame(drawWeather);
 }
 
-/* ── som de chuva gerado por codigo (WebAudio, sem arquivo) ── */
-let actx = null, rainGain = null, rainSrc = null;
-function rainSound(on) {
-  try {
-    if (on) {
-      actx = actx || new (window.AudioContext || window.webkitAudioContext)();
-      const len = actx.sampleRate * 2;
-      const buf = actx.createBuffer(1, len, actx.sampleRate);
-      const data = buf.getChannelData(0);
-      let last = 0;
-      for (let i = 0; i < len; i++) {           // brown noise
-        const w = Math.random() * 2 - 1;
-        last = (last + .02 * w) / 1.02;
-        data[i] = last * 3.5;
-      }
-      rainSrc = actx.createBufferSource();
-      rainSrc.buffer = buf; rainSrc.loop = true;
-      const filt = actx.createBiquadFilter();
-      filt.type = 'lowpass'; filt.frequency.value = 900;
-      rainGain = actx.createGain();
-      rainGain.gain.value = 0;
-      rainSrc.connect(filt).connect(rainGain).connect(actx.destination);
-      rainSrc.start();
-      rainGain.gain.linearRampToValueAtTime(.05, actx.currentTime + 1.5);
-    } else if (rainGain) {
-      rainGain.gain.linearRampToValueAtTime(0, actx.currentTime + 1);
-      const src = rainSrc; rainSrc = null;
-      setTimeout(() => { try { src.stop(); } catch (e) {} }, 1200);
-    }
-  } catch (e) { /* audio indisponivel — segue a vida */ }
-}
-
 function applyWeather() {
   document.body.classList.toggle('raining', weather === 1);
   document.body.classList.toggle('snowing', weather === 2);
@@ -466,7 +436,6 @@ function applyWeather() {
   cancelAnimationFrame(rafId);
   ctx.clearRect(0, 0, innerWidth, innerHeight);
   if (weather) { refreshRainColor(); spawnWeather(); rafId = requestAnimationFrame(drawWeather); }
-  rainSound(weather === 1);
 }
 
 function updateWeatherLabel() {
