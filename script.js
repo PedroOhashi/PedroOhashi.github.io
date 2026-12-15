@@ -11,7 +11,7 @@ const I18N = {
     loc: 'Recife, Brasil',
     bio: `
       <p>Sempre estou buscando me tornar a melhor versão de mim mesmo e buscando me inserir no mercado com o intuito de aprender e me desafiar cada vez mais.</p>
-      <p>Hoje sou estudante de Inteligência Artificial no <a href="https://portal.cin.ufpe.br/">CIn - UFPE</a>, onde <strong>posso inovar com soluções para o mercado e me conectar com pessoas boas todos os dias</strong>. Antes disso, passei cinco meses em
+      <p>Hoje sou estudante de Inteligência Artificial no <a href="https://portal.cin.ufpe.br/" data-preview="cin">CIn - UFPE</a>, onde <strong>posso inovar com soluções para o mercado e me conectar com pessoas boas todos os dias</strong>. Antes disso, passei cinco meses em
       <strong>Vancouver</strong>, onde estudei, aprendi inglês na marra e pude conhecer uma das cidades que mais acolhem empresas de tecnologia do mundo.</p>`,
     social: `
       <a href="https://github.com/PedroOhashi" target="_blank">GitHub</a><span>·</span>
@@ -26,56 +26,104 @@ const I18N = {
     pages: {
       work: {
         title: 'Trabalho',
+        sub: 'Ainda no começo da jornada — por enquanto, trabalho voluntário.',
         html: `
           <div class="entry">
-            <span class="years">trabalho voluntário · 4 meses</span>
-            <div class="title">Lar dos Idosos — Belo Jardim, PE</div>
-            <div class="desc">Ajudei com <strong>doações e cuidados aos idosos</strong> no lar de idosos de Belo Jardim, Pernambuco.</div>
+            <span class="badge" data-icon="heart"></span>
+            <div class="entry-main">
+              <div class="entry-head">
+                <span class="title">Lar dos Idosos — Belo Jardim, PE</span>
+                <span class="years">4 meses</span>
+              </div>
+              <div class="desc"><strong>Trabalho voluntário</strong> — doações e cuidados com os idosos.</div>
+            </div>
           </div>`,
       },
       projects: {
         title: 'Projetos',
+        sub: 'Hardware, Arduino e código — clique num projeto pra ver mais.',
         html: `
           <div class="entry expandable">
-            <div class="title">Sistema Agroflorestal — FACEPE</div>
-            <div class="desc">Irrigação automatizada por umidade do solo com Arduino. <strong>6 meses</strong> de desenvolvimento apoiando comunidades locais.</div>
-            <div class="detail">
-              <p>Projeto realizado em parceria com a <strong>FACEPE</strong>, que financiou e auxiliou todo o desenvolvimento. Sensores de umidade do solo acionam a bomba d'água e desligam automaticamente ao atingir o nível ideal — <strong>6 meses</strong> até a integração completa numa grande área, com os primeiros alimentos colhidos já apoiando comunidades locais.</p>
+            <span class="badge" data-icon="leaf"></span>
+            <div class="entry-main">
+              <div class="entry-head">
+                <span class="title">Sistema Agroflorestal — FACEPE</span>
+                <span class="years">6 meses</span>
+              </div>
+              <div class="desc">Irrigação automatizada por umidade do solo, apoiando comunidades locais.</div>
+              <div class="detail">
+                <p>Projeto realizado em parceria com a <strong>FACEPE</strong>, que financiou e auxiliou todo o desenvolvimento. Sensores de umidade do solo acionam a bomba d'água e desligam automaticamente ao atingir o nível ideal — <strong>6 meses</strong> até a integração completa numa grande área, com os primeiros alimentos colhidos já apoiando comunidades locais.</p>
+              </div>
             </div>
           </div>
           <div class="entry expandable">
-            <div class="title">Esteira Seletora de Materiais</div>
-            <div class="desc">Esteira com Arduino que separa materiais pela <strong>cor</strong> — Instituto Conceição Moura.</div>
-            <div class="detail">
-              <p>Desenvolvida em parceria com o <strong>Instituto Conceição Moura</strong> e apresentada no <strong>Jardim Digital</strong> e no <strong>Armazém da Criatividade</strong>, em Caruaru–PE.</p>
+            <span class="badge" data-icon="belt"></span>
+            <div class="entry-main">
+              <div class="entry-head">
+                <span class="title">Esteira Seletora de Materiais</span>
+                <span class="years">Caruaru, PE</span>
+              </div>
+              <div class="desc">Esteira com Arduino que separa materiais pela <strong>cor</strong> — Instituto Conceição Moura.</div>
+              <div class="detail">
+                <p>Desenvolvida em parceria com o <strong>Instituto Conceição Moura</strong> e apresentada no <strong>Jardim Digital</strong> e no <strong>Armazém da Criatividade</strong>, em Caruaru–PE.</p>
+              </div>
             </div>
           </div>
           <div class="entry expandable">
-            <div class="title">Otto — o robô que dança Michael Jackson</div>
-            <div class="desc">Robô dançante feito com <strong>Arduino, C++ e MDF</strong> cortado a laser.</div>
-            <div class="detail">
-              <p>Quando a engenharia encontra o Rei do Pop: um robô Otto que dança Michael Jackson. Programação em C++, carcaça modelada e cortada a laser em MDF — robótica aplicada na prática, com bastante diversão no caminho.</p>
+            <span class="badge" data-icon="bot"></span>
+            <div class="entry-main">
+              <div class="entry-head">
+                <span class="title">Otto — o robô que dança Michael Jackson</span>
+                <span class="years">Arduino + MDF</span>
+              </div>
+              <div class="desc">Robô dançante feito com <strong>Arduino, C++</strong> e carcaça de MDF cortada a laser.</div>
+              <div class="detail">
+                <p>Quando a engenharia encontra o Rei do Pop: um robô Otto que dança Michael Jackson. Programação em C++, carcaça modelada e cortada a laser em MDF — robótica aplicada na prática, com bastante diversão no caminho.</p>
+              </div>
             </div>
           </div>`,
       },
       studies: {
         title: 'Estudos',
+        sub: 'Onde estudei e o que venho aprendendo.',
         html: `
           <div class="entry">
-            <span class="years">cursando</span>
-            <div class="title"><a href="https://portal.cin.ufpe.br/" target="_blank">CIn - UFPE</a> · Inteligência Artificial</div>
-            <div class="desc">Centro de Informática da Universidade Federal de Pernambuco.</div>
+            <span class="badge" data-icon="cap"></span>
+            <div class="entry-main">
+              <div class="entry-head">
+                <span class="title"><a href="https://portal.cin.ufpe.br/" target="_blank">CIn - UFPE</a> · Inteligência Artificial</span>
+                <span class="years">cursando</span>
+              </div>
+              <div class="desc">Centro de Informática da Universidade Federal de Pernambuco.</div>
+            </div>
           </div>
           <div class="entry">
-            <span class="years">1 mês · Vancouver, Canadá</span>
-            <div class="title">Greystone College</div>
-            <div class="desc"><strong>Technology & Cybersecurity with AI</strong> — curso durante o intercâmbio.</div>
+            <span class="badge" data-icon="shield"></span>
+            <div class="entry-main">
+              <div class="entry-head">
+                <span class="title">Greystone College — Vancouver</span>
+                <span class="years">1 mês</span>
+              </div>
+              <div class="desc"><strong>Technology & Cybersecurity with AI</strong> — curso durante o intercâmbio.</div>
+            </div>
           </div>
           <div class="entry">
-            <span class="years">Vancouver, Canadá</span>
-            <div class="title">ILSC Education Group</div>
-            <div class="desc">Inglês intensivo — certificado <strong>B2+ (intermediário avançado)</strong>.</div>
+            <span class="badge" data-icon="globe"></span>
+            <div class="entry-main">
+              <div class="entry-head">
+                <span class="title">ILSC Education Group — Vancouver</span>
+                <span class="years">B2+</span>
+              </div>
+              <div class="desc">Inglês intensivo — certificado <strong>B2+ (intermediário avançado)</strong>.</div>
+            </div>
           </div>`,
+      },
+    },
+    previews: {
+      cin: {
+        icon: 'cap',
+        name: 'CIn · UFPE',
+        desc: 'Centro de Informática — uma das principais escolas de computação da América Latina.',
       },
     },
     caption: 'montanhas da North Shore — Vancouver, BC',
@@ -89,7 +137,7 @@ const I18N = {
     bio: `
       <p>I'm always looking to become the best version of myself — breaking into the market
       to learn and challenge myself more every day.</p>
-      <p>Today I'm an Artificial Intelligence undergraduate at <a href="https://portal.cin.ufpe.br/">CIn - UFPE</a>, where <strong>I get to innovate with real-world solutions and connect with good people daily</strong>. Before that, I spent five months in
+      <p>Today I'm an Artificial Intelligence undergraduate at <a href="https://portal.cin.ufpe.br/" data-preview="cin">CIn - UFPE</a>, where <strong>I get to innovate with real-world solutions and connect with good people daily</strong>. Before that, I spent five months in
       <strong>Vancouver</strong>, where I studied, learned English the hard way and got to experience one of the most tech-friendly cities in the world.</p>`,
     social: `
       <a href="https://github.com/PedroOhashi" target="_blank">GitHub</a><span>·</span>
@@ -104,56 +152,104 @@ const I18N = {
     pages: {
       work: {
         title: 'Work',
+        sub: 'Still early in the journey — volunteer work so far.',
         html: `
           <div class="entry">
-            <span class="years">volunteer work · 4 months</span>
-            <div class="title">Elderly Care Home — Belo Jardim, PE</div>
-            <div class="desc">Helped with <strong>donations and elderly care</strong> at the care home in Belo Jardim, Pernambuco.</div>
+            <span class="badge" data-icon="heart"></span>
+            <div class="entry-main">
+              <div class="entry-head">
+                <span class="title">Elderly Care Home — Belo Jardim, PE</span>
+                <span class="years">4 months</span>
+              </div>
+              <div class="desc"><strong>Volunteer work</strong> — donations and care for the elderly.</div>
+            </div>
           </div>`,
       },
       projects: {
         title: 'Projects',
+        sub: 'Hardware, Arduino and code — click a project to see more.',
         html: `
           <div class="entry expandable">
-            <div class="title">Agroforestry System — FACEPE</div>
-            <div class="desc">Soil-moisture-based automated irrigation built with Arduino. <strong>6 months</strong> of development supporting local communities.</div>
-            <div class="detail">
-              <p>A project carried out in partnership with <strong>FACEPE</strong>, which funded and supported the whole build. Soil-moisture sensors trigger the water pump and shut it off automatically once the ideal level is reached — <strong>6 months</strong> to full integration across a large area, with the first harvests already supporting local communities.</p>
+            <span class="badge" data-icon="leaf"></span>
+            <div class="entry-main">
+              <div class="entry-head">
+                <span class="title">Agroforestry System — FACEPE</span>
+                <span class="years">6 months</span>
+              </div>
+              <div class="desc">Soil-moisture-based automated irrigation, supporting local communities.</div>
+              <div class="detail">
+                <p>A project carried out in partnership with <strong>FACEPE</strong>, which funded and supported the whole build. Soil-moisture sensors trigger the water pump and shut it off automatically once the ideal level is reached — <strong>6 months</strong> to full integration across a large area, with the first harvests already supporting local communities.</p>
+              </div>
             </div>
           </div>
           <div class="entry expandable">
-            <div class="title">Color-Sorting Conveyor</div>
-            <div class="desc">Arduino-powered conveyor that sorts materials by <strong>color</strong> — Instituto Conceição Moura.</div>
-            <div class="detail">
-              <p>Built in partnership with <strong>Instituto Conceição Moura</strong> and showcased at <strong>Jardim Digital</strong> and <strong>Armazém da Criatividade</strong> in Caruaru, PE.</p>
+            <span class="badge" data-icon="belt"></span>
+            <div class="entry-main">
+              <div class="entry-head">
+                <span class="title">Color-Sorting Conveyor</span>
+                <span class="years">Caruaru, PE</span>
+              </div>
+              <div class="desc">Arduino-powered conveyor that sorts materials by <strong>color</strong> — Instituto Conceição Moura.</div>
+              <div class="detail">
+                <p>Built in partnership with <strong>Instituto Conceição Moura</strong> and showcased at <strong>Jardim Digital</strong> and <strong>Armazém da Criatividade</strong> in Caruaru, PE.</p>
+              </div>
             </div>
           </div>
           <div class="entry expandable">
-            <div class="title">Otto — the robot that dances Michael Jackson</div>
-            <div class="desc">A dancing robot built with <strong>Arduino, C++ and laser-cut MDF</strong>.</div>
-            <div class="detail">
-              <p>When engineering meets the King of Pop: an Otto robot dancing Michael Jackson. C++ programming, MDF shell designed and laser-cut — hands-on robotics with plenty of fun along the way.</p>
+            <span class="badge" data-icon="bot"></span>
+            <div class="entry-main">
+              <div class="entry-head">
+                <span class="title">Otto — the robot that dances Michael Jackson</span>
+                <span class="years">Arduino + MDF</span>
+              </div>
+              <div class="desc">A dancing robot built with <strong>Arduino, C++</strong> and a laser-cut MDF shell.</div>
+              <div class="detail">
+                <p>When engineering meets the King of Pop: an Otto robot dancing Michael Jackson. C++ programming, MDF shell designed and laser-cut — hands-on robotics with plenty of fun along the way.</p>
+              </div>
             </div>
           </div>`,
       },
       studies: {
         title: 'Studies',
+        sub: 'Where I studied and what I keep learning.',
         html: `
           <div class="entry">
-            <span class="years">ongoing</span>
-            <div class="title"><a href="https://portal.cin.ufpe.br/" target="_blank">CIn - UFPE</a> · Artificial Intelligence</div>
-            <div class="desc">Informatics Center at the Federal University of Pernambuco.</div>
+            <span class="badge" data-icon="cap"></span>
+            <div class="entry-main">
+              <div class="entry-head">
+                <span class="title"><a href="https://portal.cin.ufpe.br/" target="_blank">CIn - UFPE</a> · Artificial Intelligence</span>
+                <span class="years">ongoing</span>
+              </div>
+              <div class="desc">Informatics Center at the Federal University of Pernambuco.</div>
+            </div>
           </div>
           <div class="entry">
-            <span class="years">1 month · Vancouver, Canada</span>
-            <div class="title">Greystone College</div>
-            <div class="desc"><strong>Technology & Cybersecurity with AI</strong> — exchange program course.</div>
+            <span class="badge" data-icon="shield"></span>
+            <div class="entry-main">
+              <div class="entry-head">
+                <span class="title">Greystone College — Vancouver</span>
+                <span class="years">1 month</span>
+              </div>
+              <div class="desc"><strong>Technology & Cybersecurity with AI</strong> — exchange program course.</div>
+            </div>
           </div>
           <div class="entry">
-            <span class="years">Vancouver, Canada</span>
-            <div class="title">ILSC Education Group</div>
-            <div class="desc">Intensive English — <strong>B2+ (upper-intermediate)</strong> certificate.</div>
+            <span class="badge" data-icon="globe"></span>
+            <div class="entry-main">
+              <div class="entry-head">
+                <span class="title">ILSC Education Group — Vancouver</span>
+                <span class="years">B2+</span>
+              </div>
+              <div class="desc">Intensive English — <strong>B2+ (upper-intermediate)</strong> certificate.</div>
+            </div>
           </div>`,
+      },
+    },
+    previews: {
+      cin: {
+        icon: 'cap',
+        name: 'CIn · UFPE',
+        desc: 'Informatics Center — one of the top computing schools in Latin America.',
       },
     },
     caption: 'North Shore mountains — Vancouver, BC',
@@ -163,6 +259,28 @@ const I18N = {
 
 const PAGE = document.body.dataset.page; // 'home' | 'work' | 'projects' | 'studies'
 let lang = localStorage.getItem('lang') || 'pt';
+
+/* a pintura vive em scene.js e e injetada em qualquer pagina com o slot */
+const sceneSlot = document.getElementById('scene-slot');
+if (sceneSlot) sceneSlot.outerHTML = SCENE_HTML;
+
+/* icones de linha usados nos badges das entradas */
+const ICONS = {
+  heart:  '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20s-8-4.7-8-10.5A4.5 4.5 0 0 1 8.5 5c1.6 0 2.7.8 3.5 2 .8-1.2 1.9-2 3.5-2A4.5 4.5 0 0 1 20 9.5C20 15.3 12 20 12 20z"/></svg>',
+  leaf:   '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 21c0-9 4-14 14-14 0 9-5 14-14 14z"/><path d="M5 21c3.5-3.5 6.5-6.5 9-9"/></svg>',
+  belt:   '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="15" r="2.5"/><circle cx="18" cy="15" r="2.5"/><path d="M6 12.5h12M6 17.5h12"/><rect x="9" y="5" width="7" height="4.5" rx="1"/></svg>',
+  bot:    '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="9" width="14" height="11" rx="2.5"/><path d="M12 9V5.5"/><circle cx="12" cy="4" r="1"/><circle cx="9.5" cy="14" r="1"/><circle cx="14.5" cy="14" r="1"/><path d="M9.5 17.2h5"/></svg>',
+  cap:    '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M2 9.2l10-4.5 10 4.5-10 4.5z"/><path d="M6.5 11.6V16c0 1.6 2.5 3 5.5 3s5.5-1.4 5.5-3v-4.4"/><path d="M22 9.2v5.3"/></svg>',
+  shield: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.5l8 3v6c0 5-3.4 8.6-8 10-4.6-1.4-8-5-8-10v-6z"/><path d="M8.8 11.8l2.2 2.2 4.2-4.2"/></svg>',
+  globe:  '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3c2.8 2.6 4.2 5.6 4.2 9s-1.4 6.4-4.2 9c-2.8-2.6-4.2-5.6-4.2-9S9.2 5.6 12 3z"/></svg>',
+};
+
+function hydrateIcons(root) {
+  (root || document).querySelectorAll('[data-icon]:not([data-done])').forEach(el => {
+    el.innerHTML = ICONS[el.dataset.icon] || '';
+    el.dataset.done = 1;
+  });
+}
 
 function t(key) { return I18N[lang][key]; }
 
@@ -181,7 +299,9 @@ function setLang(l) {
   } else {
     const page = I18N[lang].pages[PAGE];
     document.getElementById('page-title').textContent = page.title;
+    document.getElementById('page-sub').textContent = page.sub;
     document.getElementById('page-content').innerHTML = page.html;
+    hydrateIcons();
     document.title = `${page.title} — Pedro Ohashi`;
   }
 }
@@ -544,6 +664,42 @@ document.addEventListener('click', e => {
   const entry = e.target.closest('.entry.expandable');
   if (!entry || e.target.closest('a')) return;
   entry.classList.toggle('open');
+});
+
+/* ============ hover-card: preview flutuante em links marcados ============ */
+let hoverCard = null, hideCardTimer = null;
+function showPreview(link) {
+  const data = (I18N[lang].previews || {})[link.dataset.preview];
+  if (!data) return;
+  clearTimeout(hideCardTimer);
+  if (!hoverCard) {
+    hoverCard = document.createElement('div');
+    hoverCard.className = 'hover-card';
+    document.body.appendChild(hoverCard);
+  }
+  hoverCard.innerHTML =
+    `<div class="hc-tile badge">${ICONS[data.icon] || ''}</div>` +
+    `<div class="hc-name">${data.name}</div>` +
+    `<div class="hc-desc">${data.desc}</div>`;
+  const r = link.getBoundingClientRect();
+  const w = 238;
+  hoverCard.style.left = Math.max(12, Math.min(r.left + r.width / 2 - w / 2, innerWidth - w - 12)) + 'px';
+  requestAnimationFrame(() => {
+    const h = hoverCard.offsetHeight;
+    const above = r.top - h - 14;
+    hoverCard.style.top = (above > 8 ? above : r.bottom + 14) + 'px';
+    hoverCard.classList.add('show');
+  });
+}
+function hidePreview() {
+  hideCardTimer = setTimeout(() => hoverCard?.classList.remove('show'), 60);
+}
+document.addEventListener('mouseover', e => {
+  const link = e.target.closest?.('[data-preview]');
+  if (link) showPreview(link);
+});
+document.addEventListener('mouseout', e => {
+  if (e.target.closest?.('[data-preview]')) hidePreview();
 });
 
 /* ============ teclado ============ */

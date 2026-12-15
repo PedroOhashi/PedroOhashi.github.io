@@ -309,12 +309,31 @@ h1 { font-size: 26px; font-weight: 700; letter-spacing: -.02em; }
   transition: color .2s;
 }
 .back:hover { color: var(--text); }
-.page-title { font-size: 22px; font-weight: 700; letter-spacing: -.02em; margin-bottom: 40px; }
+.page-title { font-size: 22px; font-weight: 700; letter-spacing: -.02em; margin-bottom: 8px; }
+.page-sub { color: var(--muted); font-size: 14.5px; margin-bottom: 40px; }
 
-.entry { margin-bottom: 34px; }
+/* entradas estilo lista com badge + anos à direita */
+.entry {
+  display: flex; gap: 16px;
+  margin-bottom: 30px;
+}
+.badge {
+  width: 40px; height: 40px; flex: none;
+  border-radius: 11px;
+  display: flex; align-items: center; justify-content: center;
+  background: color-mix(in srgb, var(--accent) 9%, var(--bg));
+  border: 1px solid var(--line);
+  color: var(--accent);
+}
+.badge svg { width: 20px; height: 20px; }
+.entry-main { flex: 1; min-width: 0; }
+.entry-head {
+  display: flex; justify-content: space-between;
+  align-items: baseline; gap: 14px;
+}
 .entry .years {
   color: var(--muted); font-size: 13px;
-  display: block; margin-bottom: 2px;
+  flex: none; margin: 0;
   font-variant-numeric: tabular-nums;
 }
 .entry .title { font-weight: 600; }
@@ -362,6 +381,26 @@ h1 { font-size: 26px; font-weight: 700; letter-spacing: -.02em; }
   margin-top: 12px;
 }
 
+/* hover-card: preview flutuante (estilo mateusataide) */
+.hover-card {
+  position: fixed; z-index: 60;
+  width: 238px;
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 16px;
+  box-shadow: 0 16px 44px rgba(10, 20, 15, .20);
+  opacity: 0;
+  transform: translateY(6px);
+  transition: opacity .22s ease, transform .22s ease;
+  pointer-events: none;
+}
+.hover-card.show { opacity: 1; transform: none; }
+.hover-card .hc-tile { width: 46px; height: 46px; border-radius: 12px; margin-bottom: 12px; }
+.hover-card .hc-tile svg { width: 24px; height: 24px; }
+.hover-card .hc-name { font-weight: 600; font-size: 13.5px; margin-bottom: 4px; }
+.hover-card .hc-desc { color: var(--muted); font-size: 12.5px; line-height: 1.5; }
+
 /* ── pintura vancouver (rodape full-bleed) ── */
 .scene {
   position: relative;
@@ -378,6 +417,9 @@ h1 { font-size: 26px; font-weight: 700; letter-spacing: -.02em; }
   -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 70px);
           mask-image: linear-gradient(to bottom, transparent 0, #000 70px);
 }
+/* nas paginas internas a pintura fica no rodape com altura garantida */
+body:not([data-page="home"]) .scene { min-height: max(190px, 34vh); }
+
 .scene.shake { animation: shake .5s ease; }
 @keyframes shake {
   0%,100% { transform: none; }
@@ -519,6 +561,9 @@ body.raining #rain, body.snowing #rain { opacity: 1; }
   h1 { font-size: 22px; }
   .bio-row { flex-direction: column; gap: 30px; }
   .mural { margin: 0 auto; }
+  .badge { width: 34px; height: 34px; border-radius: 9px; }
+  .badge svg { width: 18px; height: 18px; }
+  .entry { gap: 12px; }
 }
 
 /* telas baixas: aperta tudo pra caber num frame so */
