@@ -255,6 +255,7 @@ h1 { font-size: 26px; font-weight: 700; letter-spacing: -.02em; }
   border-bottom-width: 10px;
   border-radius: 2px;
   box-shadow: 0 3px 10px rgba(20,30,40,.18);
+  cursor: zoom-in;
   transition: transform .35s ease, box-shadow .35s ease;
 }
 .ph::before { /* pregador */
@@ -270,6 +271,31 @@ h1 { font-size: 26px; font-weight: 700; letter-spacing: -.02em; }
   box-shadow: 0 8px 22px rgba(20,30,40,.28);
   z-index: 3;
 }
+
+/* lightbox: clique amplia a foto do mural */
+.lightbox {
+  position: fixed; inset: 0; z-index: 80;
+  display: flex; align-items: center; justify-content: center;
+  background: rgba(10, 16, 12, .55);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  opacity: 0; pointer-events: none;
+  transition: opacity .25s ease;
+}
+.lightbox.open { opacity: 1; pointer-events: auto; }
+.lightbox img {
+  max-width: min(560px, 82vw);
+  max-height: 72vh;
+  object-fit: contain;
+  background: #fdfcf9;
+  border: 10px solid #fdfcf9;
+  border-bottom-width: 24px;
+  border-radius: 4px;
+  box-shadow: 0 24px 70px rgba(0,0,0,.4);
+  transform: scale(.92);
+  transition: transform .25s ease;
+}
+.lightbox.open img { transform: none; }
 .p1 { left: 8px;   top: 0;    transform: rotate(-5deg); }
 .p2 { right: 8px;  top: 60px;  transform: rotate(4.5deg); }
 .p3 { left: 20px;  top: 140px; transform: rotate(-4deg); }

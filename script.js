@@ -656,6 +656,23 @@ if (scene) {
   }, { passive: true });
 }
 
+/* ============ lightbox: clique amplia foto do mural ============ */
+const lb = document.createElement('div');
+lb.className = 'lightbox';
+lb.innerHTML = '<img alt="">';
+lb.addEventListener('click', () => lb.classList.remove('open'));
+document.body.appendChild(lb);
+document.querySelectorAll('.ph').forEach(ph => {
+  ph.addEventListener('click', e => {
+    e.stopPropagation();
+    lb.querySelector('img').src = ph.src;
+    lb.classList.add('open');
+  });
+});
+addEventListener('keydown', e => {
+  if (e.key === 'Escape') lb.classList.remove('open');
+});
+
 /* ============ entradas expansíveis (páginas internas) ============ */
 document.addEventListener('click', e => {
   const entry = e.target.closest('.entry.expandable');
