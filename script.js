@@ -10,7 +10,7 @@ const I18N = {
     role: 'Estudante',
     loc: 'Recife, Brasil',
     bio: `
-      <p>Sempre estou buscando me tornar a melhor versão de mim mesmo e buscando me inserir no mercado com o intuito de aprender e me desafiar.</p>
+      <p>Sempre estou buscando a melhor versão de mim mesmo e buscando me inserir no mercado com o intuito de aprender e me desafiar.</p>
       <p>Hoje sou estudante de Inteligência Artificial no <a href="https://portal.cin.ufpe.br/" data-preview="cin">CIn - UFPE</a>, onde <strong>posso inovar com soluções para o mercado e me conectar com pessoas boas todos os dias</strong>. Antes disso, passei cinco meses em
       <strong>Vancouver</strong>, onde estudei, aprendi inglês na marra e pude conhecer uma das cidades que mais acolhem empresas de tecnologia do mundo.</p>
       <p>Sou apaixonado por projetos, Inteligência Artificial e Banco de Dados. Estou em busca de um emprego onde eu possa oferecer minhas <strong>experiências em projetos, intercâmbio</strong> e muito conhecimento técnico em <strong>full-stack e banco de dados</strong> — além, é claro, de <strong>soft skills</strong> como liderança de projetos e comunicação.</p>`,
