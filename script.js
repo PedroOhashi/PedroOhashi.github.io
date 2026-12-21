@@ -18,7 +18,7 @@ const I18N = {
       <a href="https://github.com/PedroOhashi" target="_blank">GitHub</a><span>·</span>
       <a href="https://linkedin.com/in/pedro-ohashi-681938328" target="_blank">LinkedIn</a><span>·</span>
       <a href="mailto:ohashipedro30@gmail.com">email</a>`,
-    askLine: `Se você gostou da minha história venha me conhecer um pouco mais: <a href="ask.html">ask me ✦</a>`,
+    askLine: `Se você gostou da minha história venha me conhecer um pouco mais: <a href="ask.html" data-preview="askme">ask me ✦</a>`,
     tabs: [
       { key: 'work',     label: 'Trabalho', hint: 'T', href: 'work.html' },
       { key: 'projects', label: 'Projetos', hint: 'P', href: 'projects.html' },
@@ -141,6 +141,11 @@ const I18N = {
         name: 'CIn · UFPE',
         desc: 'Centro de Informática — uma das principais escolas de computação da América Latina.',
       },
+      askme: {
+        icon: 'botHappy',
+        name: 'Pedro IA ✦',
+        desc: 'Mini-eu rodando IA de verdade — pergunte sobre estudos, projetos, Vancouver…',
+      },
     },
     ask: {
       title: 'Pergunte sobre mim',
@@ -215,7 +220,7 @@ const I18N = {
       <a href="https://github.com/PedroOhashi" target="_blank">GitHub</a><span>·</span>
       <a href="https://linkedin.com/in/pedro-ohashi-681938328" target="_blank">LinkedIn</a><span>·</span>
       <a href="mailto:ohashipedro30@gmail.com">email</a>`,
-    askLine: `If you liked my story, come get to know me a little more: <a href="ask.html">ask me ✦</a>`,
+    askLine: `If you liked my story, come get to know me a little more: <a href="ask.html" data-preview="askme">ask me ✦</a>`,
     tabs: [
       { key: 'work',     label: 'Work',     hint: 'W', href: 'work.html' },
       { key: 'projects', label: 'Projects', hint: 'P', href: 'projects.html' },
@@ -338,6 +343,11 @@ const I18N = {
         name: 'CIn · UFPE',
         desc: 'Informatics Center — one of the top computing schools in Latin America.',
       },
+      askme: {
+        icon: 'botHappy',
+        name: 'Pedro AI ✦',
+        desc: 'A mini-me running real AI — ask about studies, projects, Vancouver…',
+      },
     },
     ask: {
       title: 'Ask me anything',
@@ -415,6 +425,7 @@ const ICONS = {
   cap:    '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M2 9.2l10-4.5 10 4.5-10 4.5z"/><path d="M6.5 11.6V16c0 1.6 2.5 3 5.5 3s5.5-1.4 5.5-3v-4.4"/><path d="M22 9.2v5.3"/></svg>',
   shield: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.5l8 3v6c0 5-3.4 8.6-8 10-4.6-1.4-8-5-8-10v-6z"/><path d="M8.8 11.8l2.2 2.2 4.2-4.2"/></svg>',
   globe:  '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3c2.8 2.6 4.2 5.6 4.2 9s-1.4 6.4-4.2 9c-2.8-2.6-4.2-5.6-4.2-9S9.2 5.6 12 3z"/></svg>',
+  botHappy: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="9" width="14" height="11" rx="2.5"/><path d="M12 9V5.5"/><circle cx="12" cy="4" r="1"/><circle cx="9.5" cy="13.2" r="1"/><circle cx="14.5" cy="13.2" r="1"/><path d="M9 16.2c1 1.3 5 1.3 6 0"/></svg>',
 };
 
 function hydrateIcons(root) {
