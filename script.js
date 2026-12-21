@@ -18,6 +18,7 @@ const I18N = {
       <a href="https://github.com/PedroOhashi" target="_blank">GitHub</a><span>·</span>
       <a href="https://linkedin.com/in/pedro-ohashi-681938328" target="_blank">LinkedIn</a><span>·</span>
       <a href="mailto:ohashipedro30@gmail.com">email</a>`,
+    askLine: `Se você gostou da minha história venha me conhecer um pouco mais: <a href="ask.html">ask me ✦</a>`,
     tabs: [
       { key: 'work',     label: 'Trabalho', hint: 'T', href: 'work.html' },
       { key: 'projects', label: 'Projetos', hint: 'P', href: 'projects.html' },
@@ -141,6 +142,61 @@ const I18N = {
         desc: 'Centro de Informática — uma das principais escolas de computação da América Latina.',
       },
     },
+    ask: {
+      title: 'Pergunte sobre mim',
+      sub: 'Um modelo de ML rodando 100% no seu navegador responde sobre mim — e recusa o que não for sobre mim.',
+      custom: true,
+      ui: {
+        placeholder: 'O que você quer saber sobre mim?',
+        send: 'Perguntar',
+        greeting: 'Oi! Sou o mini-cérebro local do Pedro — rodo inteiro no seu navegador, sem servidor. Pergunte sobre estudos, projetos, trabalho voluntário ou a vida dele em Vancouver.',
+        refusal: 'Só consigo falar sobre o Pedro 🙂 — tenta perguntar sobre estudos, projetos, trabalho ou como contatar ele.',
+        loading: 'baixando o cérebro local (~23 MB, só na primeira vez)…',
+        ready: 'multilingual-e5 rodando local — nenhuma pergunta sai do seu navegador',
+        cloud: 'IA na nuvem (Groq) + ML local de reserva',
+        fallback: 'modo leve ativo — respondendo por palavras-chave',
+        footer: 'Respondido por ML local a partir das notas do Pedro — não por ele.',
+      },
+      kb: [
+        { hi: true,
+          t: ['oi olá eai e ai', 'tudo bem bom dia boa tarde boa noite', 'hi hello hey', 'good morning good afternoon good evening'],
+          a: 'Oi! Pode perguntar qualquer coisa sobre o Pedro — estudos, projetos, trabalho, Vancouver…' },
+        { t: ['quem é você sobre pedro ohashi qual seu nome como se chama', 'who are you about pedro what is your name'],
+          a: 'Sou o Pedro Ohashi — estudante de Inteligência Artificial no CIn-UFPE, de Recife. Passei 5 meses em Vancouver estudando tecnologia e inglês, e sou apaixonado por projetos, IA e banco de dados.' },
+        { t: ['o que você estuda curso faculdade graduação cin ufpe', 'what do you study degree college cin ufpe'],
+          a: 'Curso Inteligência Artificial no CIn - UFPE (Centro de Informática da Universidade Federal de Pernambuco) — uma das principais escolas de computação da América Latina.' },
+        { t: ['intercâmbio vancouver canadá', 'exchange vancouver canada'],
+          a: 'Passei 5 meses em Vancouver — estudei na Greystone College (Technology & Cybersecurity with AI) e inglês na ILSC, saindo com certificado B2+.' },
+        { t: ['greystone curso microsoft visita', 'greystone course microsoft visit'],
+          a: 'Na Greystone cursei Technology & Cybersecurity with AI (mar–abr 2026). Visitamos a Microsoft e conversamos com profissionais pernambucanos que trabalham em Vancouver e Seattle — aprendi o que empresas buscam em soft e hard skills.' },
+        { t: ['ilsc inglês certificado nível b2', 'ilsc english certificate level b2'],
+          a: 'Inglês intensivo na ILSC de dez/2025 a abr/2026 — saí com certificado B2+ (intermediário avançado) e amigos do mundo todo.' },
+        { t: ['projetos que você fez lista', 'projetos de pedro', 'projects you built list'],
+          a: 'Três favoritos: sistema agroflorestal com irrigação automatizada (FACEPE), esteira seletora de materiais por cor (Instituto Conceição Moura) e o Otto — um robô que dança Michael Jackson.' },
+        { t: ['agroflorestal irrigação facepe sensores', 'agroforestry irrigation facepe sensors'],
+          a: 'Irrigação automatizada por umidade do solo — Arduino + sensores acionando a bomba. 6 meses com a FACEPE até a integração completa; alimentos colhidos apoiam comunidades locais.' },
+        { t: ['esteira seletora cor arduino', 'color sorting conveyor arduino'],
+          a: 'Esteira que separa materiais pela cor com Arduino — parceria com o Instituto Conceição Moura, apresentada no Jardim Digital e no Armazém da Criatividade, em Caruaru.' },
+        { t: ['otto robô dança michael jackson', 'otto robot dance michael jackson'],
+          a: 'Otto é um robô que dança Michael Jackson — Arduino, C++ e carcaça de MDF cortada a laser. Engenharia encontrando o Rei do Pop 🕺' },
+        { t: ['trabalho experiência voluntário emprego', 'work experience job volunteer'],
+          a: 'Ainda não trabalhei formalmente — fiz 4 meses de trabalho voluntário no Lar dos Idosos de Belo Jardim (PE), com doações e cuidados aos idosos.' },
+        { t: ['habilidades skills stack técnico', 'skills tech stack abilities'],
+          a: 'Full-stack e banco de dados no técnico; Arduino/C++ nos projetos de hardware; e soft skills como liderança de projetos e comunicação.' },
+        { t: ['contato email github linkedin falar', 'contact email github linkedin reach'],
+          a: 'GitHub: github.com/PedroOhashi · LinkedIn: linkedin.com/in/pedro-ohashi-681938328 · Email: ohashipedro30@gmail.com' },
+        { t: ['site pintura montanhas avalanche', 'this website painting mountains avalanche'],
+          a: 'A pintura no rodapé é Vancouver — montanhas verdes, picos nevados, SeaBus de verdade e vagalumes à noite. Dica: clica na pintura pra ver a avalanche ❄' },
+        { t: ['onde mora recife cidade onde você nasceu naturalidade', 'where do you live city recife where were you born'],
+          a: 'Moro em Recife, Pernambuco — o resto fica pro papo pessoal 🙂' },
+        { t: ['hobbie hobie hobby hobbies', 'o que você gosta de fazer tempo livre lazer violão futebol amigos', 'what do you like to do free time for fun guitar soccer'],
+          a: 'Gosto bastante de tocar violão, jogar futebol e me encontrar com meus amigos pra conversar 🎸' },
+        { t: ['sonho sonhos maior sonho objetivo meta ambição o que você sonha', 'dream dreams biggest dream goal ambition what do you dream about'],
+          a: 'Meu maior sonho é viajar o mundo todo e chegar a lugares incríveis na área de tecnologia — quero chegar onde nunca imaginei e transformar o mundo com inovações 🌍' },
+        { t: ['comida favorita prato preferido o que você gosta de comer', 'favorite food favorite dish what do you like to eat'],
+          a: 'Minha comida favorita é frango à cubana — melhor prato de todos 🍗' },
+      ],
+    },
     caption: 'montanhas da North Shore — Vancouver, BC',
     clickHint: 'clique aqui',
   },
@@ -159,6 +215,7 @@ const I18N = {
       <a href="https://github.com/PedroOhashi" target="_blank">GitHub</a><span>·</span>
       <a href="https://linkedin.com/in/pedro-ohashi-681938328" target="_blank">LinkedIn</a><span>·</span>
       <a href="mailto:ohashipedro30@gmail.com">email</a>`,
+    askLine: `If you liked my story, come get to know me a little more: <a href="ask.html">ask me ✦</a>`,
     tabs: [
       { key: 'work',     label: 'Work',     hint: 'W', href: 'work.html' },
       { key: 'projects', label: 'Projects', hint: 'P', href: 'projects.html' },
@@ -282,6 +339,61 @@ const I18N = {
         desc: 'Informatics Center — one of the top computing schools in Latin America.',
       },
     },
+    ask: {
+      title: 'Ask me anything',
+      sub: 'An ML model running 100% in your browser answers about me — and politely declines the rest.',
+      custom: true,
+      ui: {
+        placeholder: 'What do you want to know about me?',
+        send: 'Ask',
+        greeting: "Hey! I'm Pedro's local mini-brain — I run entirely in your browser, no server involved. Ask about studies, projects, volunteer work or his life in Vancouver.",
+        refusal: 'I can only talk about Pedro 🙂 — try asking about studies, projects, work or how to reach him.',
+        loading: 'downloading the local brain (~23 MB, first visit only)…',
+        ready: 'multilingual-e5 running locally — no question leaves your browser',
+        cloud: 'Cloud AI (Groq) + local ML backup',
+        fallback: 'light mode active — answering by keywords',
+        footer: "Answered by local ML from Pedro's notes — not by him.",
+      },
+      kb: [
+        { hi: true,
+          t: ['oi olá eai e ai', 'tudo bem bom dia boa tarde boa noite', 'hi hello hey', 'good morning good afternoon good evening'],
+          a: 'Hey! Ask me anything about Pedro — studies, projects, work, Vancouver…' },
+        { t: ['quem é você sobre pedro ohashi qual seu nome como se chama', 'who are you about pedro what is your name'],
+          a: "I'm Pedro Ohashi — an Artificial Intelligence undergrad at CIn-UFPE, from Recife. I spent 5 months in Vancouver studying tech and English, and I'm passionate about projects, AI and databases." },
+        { t: ['o que você estuda curso faculdade graduação cin ufpe', 'what do you study degree college cin ufpe'],
+          a: 'I study Artificial Intelligence at CIn - UFPE (Informatics Center at the Federal University of Pernambuco) — one of the top computing schools in Latin America.' },
+        { t: ['intercâmbio vancouver canadá', 'exchange vancouver canada'],
+          a: 'I spent 5 months in Vancouver — studied at Greystone College (Technology & Cybersecurity with AI) and English at ILSC, graduating with a B2+ certificate.' },
+        { t: ['greystone curso microsoft visita', 'greystone course microsoft visit'],
+          a: 'At Greystone I took Technology & Cybersecurity with AI (Mar–Apr 2026). We visited Microsoft and talked with professionals from Pernambuco working in Vancouver and Seattle — I learned what companies really look for in soft and hard skills.' },
+        { t: ['ilsc inglês certificado nível b2', 'ilsc english certificate level b2'],
+          a: 'Intensive English at ILSC from Dec/2025 to Apr/2026 — graduated with a B2+ (upper-intermediate) certificate and friends from all over the world.' },
+        { t: ['projetos que você fez lista', 'projetos de pedro', 'projects you built list'],
+          a: 'Three favorites: an agroforestry system with automated irrigation (FACEPE), a color-sorting conveyor (Instituto Conceição Moura) and Otto — a robot that dances Michael Jackson.' },
+        { t: ['agroflorestal irrigação facepe sensores', 'agroforestry irrigation facepe sensors'],
+          a: 'Automated soil-moisture irrigation — Arduino + sensors triggering the pump. 6 months with FACEPE to full integration; harvested food supports local communities.' },
+        { t: ['esteira seletora cor arduino', 'color sorting conveyor arduino'],
+          a: 'A conveyor that sorts materials by color with Arduino — built with Instituto Conceição Moura, showcased at Jardim Digital and Armazém da Criatividade in Caruaru.' },
+        { t: ['otto robô dança michael jackson', 'otto robot dance michael jackson'],
+          a: 'Otto is a robot that dances Michael Jackson — Arduino, C++ and a laser-cut MDF shell. Engineering meets the King of Pop 🕺' },
+        { t: ['trabalho experiência voluntário emprego', 'work experience job volunteer'],
+          a: "I haven't worked formally yet — I did 4 months of volunteer work at an elderly care home in Belo Jardim (PE), handling donations and elderly care." },
+        { t: ['habilidades skills stack técnico', 'skills tech stack abilities'],
+          a: 'Full-stack and databases on the technical side; Arduino/C++ in hardware projects; plus soft skills like project leadership and communication.' },
+        { t: ['contato email github linkedin falar', 'contact email github linkedin reach'],
+          a: 'GitHub: github.com/PedroOhashi · LinkedIn: linkedin.com/in/pedro-ohashi-681938328 · Email: ohashipedro30@gmail.com' },
+        { t: ['site pintura montanhas avalanche', 'this website painting mountains avalanche'],
+          a: 'The footer painting is Vancouver — green mountains, snowy peaks, a real SeaBus and fireflies at night. Tip: click the painting to trigger the avalanche ❄' },
+        { t: ['onde mora recife cidade onde você nasceu naturalidade', 'where do you live city recife where were you born'],
+          a: 'I live in Recife, Pernambuco — the rest stays for a personal chat 🙂' },
+        { t: ['hobbie hobie hobby hobbies', 'o que você gosta de fazer tempo livre lazer violão futebol amigos', 'what do you like to do free time for fun guitar soccer'],
+          a: 'I love playing guitar, playing soccer and hanging out with my friends to chat 🎸' },
+        { t: ['sonho sonhos maior sonho objetivo meta ambição o que você sonha', 'dream dreams biggest dream goal ambition what do you dream about'],
+          a: 'My biggest dream is to travel the whole world and reach incredible places in tech — to go further than I ever imagined and transform the world with innovation 🌍' },
+        { t: ['comida favorita prato preferido o que você gosta de comer', 'favorite food favorite dish what do you like to eat'],
+          a: 'My favorite food is frango à cubana (Cuban-style chicken) — best dish ever 🍗' },
+      ],
+    },
     caption: 'North Shore mountains — Vancouver, BC',
     clickHint: 'click here',
   },
@@ -327,11 +439,15 @@ function setLang(l) {
   if (PAGE === 'home') {
     renderTabs();
   } else {
-    const page = I18N[lang].pages[PAGE];
+    const page = I18N[lang].pages[PAGE] || I18N[lang][PAGE];
     document.getElementById('page-title').textContent = page.title;
     document.getElementById('page-sub').textContent = page.sub;
-    document.getElementById('page-content').innerHTML = page.html;
-    hydrateIcons();
+    if (page.custom) {
+      window.__pageInit && __pageInit();
+    } else {
+      document.getElementById('page-content').innerHTML = page.html;
+      hydrateIcons();
+    }
     document.title = `${page.title} — Pedro Ohashi`;
   }
 }
