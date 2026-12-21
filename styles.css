@@ -228,7 +228,7 @@ h1 { font-size: 26px; font-weight: 700; letter-spacing: -.02em; }
 /* bio + mural de fotos lado a lado */
 .bio-row {
   display: flex; gap: 48px; align-items: flex-start;
-  margin-bottom: 14px;
+  margin-bottom: 10px;
 }
 .bio { flex: 1; min-width: 0; max-width: 540px; }
 
@@ -305,7 +305,7 @@ h1 { font-size: 26px; font-weight: 700; letter-spacing: -.02em; }
 .bio strong { font-weight: 600; }
 .bio a { color: var(--text); text-decoration-color: var(--line); text-underline-offset: 3px; }
 .bio a:hover { text-decoration-color: var(--text); }
-.social { margin-bottom: 26px; }
+.social { margin-bottom: 16px; }
 .social a {
   color: var(--text); text-decoration: none;
   border-bottom: 1px solid var(--line);
@@ -316,7 +316,7 @@ h1 { font-size: 26px; font-weight: 700; letter-spacing: -.02em; }
 .social span { color: var(--line); margin: 0 10px; }
 
 /* linha "ask me" na home */
-.ask-line { margin: -10px 0 26px; color: var(--muted); font-size: 14.5px; }
+.ask-line { margin: -8px 0 16px; color: var(--muted); font-size: 14.5px; }
 .ask-line a {
   color: var(--accent); font-weight: 600;
   text-decoration: none;
@@ -401,7 +401,7 @@ body[data-page="ask"] .page-sub { margin-bottom: 30px; }
 }
 
 /* ── abas (navegacao pra paginas) ── */
-.tabs { display: flex; gap: 26px; margin-bottom: 8px; }
+.tabs { display: flex; gap: 26px; margin-bottom: 4px; }
 .tab {
   font: inherit; font-size: 15.5px;
   color: var(--muted); text-decoration: none;
