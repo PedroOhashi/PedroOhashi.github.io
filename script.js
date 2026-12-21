@@ -45,19 +45,16 @@ const I18N = {
         title: 'Projetos',
         sub: 'Hardware, Arduino e código — clique num projeto pra ver mais.',
         html: `
-          <div class="entry expandable">
-            <span class="badge" data-icon="leaf"></span>
+          <a class="entry" href="project-agro.html">
+            <span class="badge"><img src="assets/agro.jpg" alt="Agroflorestal"></span>
             <div class="entry-main">
               <div class="entry-head">
                 <span class="title">Sistema Agroflorestal — FACEPE</span>
                 <span class="years">6 meses</span>
               </div>
               <div class="desc">Irrigação automatizada por umidade do solo, apoiando comunidades locais.</div>
-              <div class="detail">
-                <p>Projeto realizado em parceria com a <strong>FACEPE</strong>, que financiou e auxiliou todo o desenvolvimento. Sensores de umidade do solo acionam a bomba d'água e desligam automaticamente ao atingir o nível ideal — <strong>6 meses</strong> até a integração completa numa grande área, com os primeiros alimentos colhidos já apoiando comunidades locais.</p>
-              </div>
             </div>
-          </div>
+          </a>
           <div class="entry expandable">
             <span class="badge" data-icon="belt"></span>
             <div class="entry-main">
@@ -71,19 +68,16 @@ const I18N = {
               </div>
             </div>
           </div>
-          <div class="entry expandable">
-            <span class="badge" data-icon="bot"></span>
+          <a class="entry" href="project-otto.html">
+            <span class="badge"><img src="assets/otto.jpg" alt="Otto"></span>
             <div class="entry-main">
               <div class="entry-head">
                 <span class="title">Otto — o robô que dança Michael Jackson</span>
                 <span class="years">Arduino + MDF</span>
               </div>
               <div class="desc">Robô dançante feito com <strong>Arduino, C++</strong> e carcaça de MDF cortada a laser.</div>
-              <div class="detail">
-                <p>Quando a engenharia encontra o Rei do Pop: um robô Otto que dança Michael Jackson. Programação em C++, carcaça modelada e cortada a laser em MDF — robótica aplicada na prática, com bastante diversão no caminho.</p>
-              </div>
             </div>
-          </div>`,
+          </a>`,
       },
       studies: {
         title: 'Estudos',
@@ -132,6 +126,64 @@ const I18N = {
                 <a class="visit" href="https://www.ilsc.com" target="_blank">Visitar ilsc.com ↗</a>
               </div>
             </div>
+          </div>`,
+      },
+      agro: {
+        title: 'Sistema Agroflorestal',
+        sub: 'FACEPE · ETE Edson Mororó Moura · Belo Jardim, PE',
+        html: `
+          <div class="prose">
+            <h3>Sobre o projeto</h3>
+            <p>Em 2024, com financiamento da <strong>FACEPE</strong> (edital Espaços CRIA), eu e mais quatro integrantes construímos do zero um <strong>sistema agroflorestal (SAF) em estratos</strong>, com <strong>irrigação automatizada baseada na umidade do solo</strong>. O projeto foi implantado na <strong>ETE Edson Mororó Moura</strong>, em Belo Jardim - PE, no semiárido pernambucano, onde o solo é naturalmente ácido e pobre em matéria orgânica e a água é escassa. O sistema continua em funcionamento.</p>
+            <p>A área cultivada é de <strong>96 m²</strong> (12 m × 8 m), organizada em linhas e dividida em cinco grupos funcionais: matéria orgânica (agave, moringa, gliricídia e sansão-do-campo), leguminosas (fava e feijão guandu), hortaliças (coentro e cebolinha), frutíferas (abacaxi) e outros alimentos (milho). Os grupos de matéria orgânica e leguminosas ajudam a enriquecer e proteger o solo, enquanto os demais produzem alimento.</p>
+            <h3>Tecnologia e irrigação</h3>
+            <p>Sensores de umidade monitoram o solo continuamente, e um <strong>Arduino</strong>, programado em <strong>C++</strong>, liga a bomba por meio de um <strong>relé</strong> apenas quando a umidade cai abaixo do limite definido. Isso evita tanto o encharcamento quanto a falta de água. Antes de montar o sistema, simulamos o circuito no <strong>Tinkercad</strong>. Instalamos também uma caixa d'água ao lado do canteiro, com <strong>hidrômetro</strong> para acompanhar o consumo.</p>
+            <img class="photo" src="assets/agro-field.jpg" alt="Canteiro do sistema agroflorestal na ETE Edson Mororó Moura, em Belo Jardim" loading="lazy">
+            <p>Na prática, enfrentamos problemas como a falta de tomadas próximas e a baixa qualidade do sinal Bluetooth. Começamos com uma solução semiautomática, usando uma tomada inteligente controlada pelo celular, e depois evoluímos para a automação completa com relé.</p>
+            <div class="video"><iframe src="https://www.youtube.com/embed/5MC1bNQq-7g" title="Sistema agroflorestal" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen loading="lazy"></iframe></div>
+            <h3>Solo e manejo</h3>
+            <p>Fizemos análise química do solo em parceria com o laboratório do <strong>IFPE - Campus Belo Jardim</strong>. O resultado mostrou <strong>pH 5,0</strong>, ou seja, solo ácido. Corrigimos a acidez com <strong>300 g de calcário por m²</strong> e fizemos adubação orgânica com esterco de boi, serragem e a matéria orgânica gerada por podas e capinas no próprio local, o que reduziu a dependência de fertilizantes químicos. Também preparamos uma segunda amostra, coletada no canteiro depois de dois meses, para acompanhar a evolução do solo.</p>
+            <h3>Impacto social</h3>
+            <p>A primeira colheita, de cerca de <strong>20 kg de coentro</strong>, foi distribuída entre a comunidade escolar e o <strong>Lar dos Idosos de Belo Jardim</strong>. Depois vieram milho e tomate cereja, e a expectativa é colher melancia e abacaxi nos próximos meses. Toda a produção foi destinada a <strong>famílias carentes de Belo Jardim</strong>. O projeto está alinhado aos ODS 2 (Fome Zero e Agricultura Sustentável), 12 (Consumo e Produção Responsáveis) e 13 (Ação contra a Mudança Global do Clima).</p>
+            <h3>Habilidades desenvolvidas</h3>
+            <ul>
+              <li><strong>Arduino e C++:</strong> programação de microcontroladores, leitura de sensores e controle automático de atuadores.</li>
+              <li><strong>Eletrônica e prototipagem:</strong> simulação no Tinkercad, montagem de circuitos com relé, sensores e bomba.</li>
+              <li><strong>Projetos reais com hardware:</strong> adaptação a imprevistos de campo, como falta de energia, falha de comunicação e exposição ao clima.</li>
+              <li><strong>Química do solo:</strong> coleta e preparo de amostras, interpretação de laudos e correção de pH.</li>
+              <li><strong>Questões ambientais:</strong> princípios agroflorestais, manejo sustentável e economia de água.</li>
+              <li><strong>Trabalho em equipe e gestão de projeto financiado:</strong> execução de cronograma com metas e entregas, e apresentação final dos resultados à comunidade escolar.</li>
+            </ul>
+            <h3>Conclusão</h3>
+            <p>Este projeto me mostrou, na prática, como a tecnologia pode resolver um problema real e gerar benefício direto para a comunidade. Ver o sistema funcionando, as plantas crescendo e o alimento chegando a quem precisa é uma das experiências mais marcantes da minha formação.</p>
+          </div>`,
+      },
+      otto: {
+        title: 'Otto, o Robô que Dança Michael Jackson',
+        sub: 'ETE Edson Mororó Moura · Instituto Conceição Moura',
+        html: `
+          <div class="prose">
+            <h3>Sobre o projeto</h3>
+            <p>O <strong>Otto</strong> é um robô bípede que desenvolvemos na <strong>ETE Edson Mororó Moura</strong>, em parceria com o <strong>Instituto Conceição Moura</strong>, com o objetivo de fazê-lo <strong>dançar Michael Jackson</strong>. Foram cerca de <strong>três meses de trabalho</strong>, em uma equipe de três pessoas, da ideia inicial até a coreografia funcionando.</p>
+            <p>Juntar robótica e música foi o que deixou o projeto mais envolvente. Um robô que dança exige coordenação, ritmo e precisão, e cada detalhe da movimentação aparece no resultado final.</p>
+            <h3>Desafios</h3>
+            <p>O maior obstáculo foi o <strong>acesso escasso a recursos</strong>, principalmente para montar a <strong>carcaça do robô</strong>. Tivemos que improvisar, adaptar materiais e buscar soluções criativas para construir uma estrutura que fosse leve, estável e capaz de suportar os movimentos da dança.</p>
+            <p>A etapa mais difícil foi <strong>definir todos os movimentos e ângulos</strong> para que o Otto conseguisse dançar. Cada passo exigiu calibrar os servomotores, testar, ajustar e testar de novo, até que o movimento ficasse fluido e o robô mantivesse o equilíbrio. Foi um trabalho de paciência e de tentativa e erro, e é também a parte da qual mais me orgulho.</p>
+            <img class="photo" src="assets/otto-bench.jpg" alt="Otto em montagem na bancada — carcaça de MDF com servomotores e fiação" loading="lazy">
+            <h3>Tecnologia</h3>
+            <p>O robô é controlado por uma placa <strong>Arduino</strong>, programada em <strong>C++</strong> na <strong>Arduino IDE</strong>. O código coordena os servomotores que dão movimento às pernas e aos pés, e a sequência de movimentos foi construída passo a passo, ajustando ângulos e tempos até chegar à coreografia final.</p>
+            <div class="video"><video src="assets/otto-dance.mp4" controls playsinline preload="metadata"></video></div>
+            <h3>Habilidades desenvolvidas</h3>
+            <ul>
+              <li><strong>Arduino e C++:</strong> programação de microcontroladores e controle de servomotores na Arduino IDE.</li>
+              <li><strong>Eletrônica:</strong> montagem de circuitos, ligação de componentes e solução de problemas de hardware.</li>
+              <li><strong>Robótica e movimento:</strong> cálculo e ajuste de ângulos, temporização e equilíbrio para criar sequências de movimentos.</li>
+              <li><strong>Projetos reais com hardware:</strong> lidar com limitações de material e tempo e transformar restrições em soluções.</li>
+              <li><strong>Resolução de problemas e persistência:</strong> testar e ajustar até a solução funcionar.</li>
+              <li><strong>Trabalho em equipe:</strong> divisão de tarefas e desenvolvimento conjunto ao longo de três meses.</li>
+            </ul>
+            <h3>Conclusão</h3>
+            <p>Apesar das limitações de recursos, alcançamos o objetivo: o Otto dança Michael Jackson. O projeto me mostrou que criatividade e dedicação compensam a falta de estrutura, e que é possível construir algo ambicioso com poucos recursos.</p>
           </div>`,
       },
     },
@@ -247,19 +299,16 @@ const I18N = {
         title: 'Projects',
         sub: 'Hardware, Arduino and code — click a project to see more.',
         html: `
-          <div class="entry expandable">
-            <span class="badge" data-icon="leaf"></span>
+          <a class="entry" href="project-agro.html">
+            <span class="badge"><img src="assets/agro.jpg" alt="Agroflorestal"></span>
             <div class="entry-main">
               <div class="entry-head">
                 <span class="title">Agroforestry System — FACEPE</span>
                 <span class="years">6 months</span>
               </div>
               <div class="desc">Soil-moisture-based automated irrigation, supporting local communities.</div>
-              <div class="detail">
-                <p>A project carried out in partnership with <strong>FACEPE</strong>, which funded and supported the whole build. Soil-moisture sensors trigger the water pump and shut it off automatically once the ideal level is reached — <strong>6 months</strong> to full integration across a large area, with the first harvests already supporting local communities.</p>
-              </div>
             </div>
-          </div>
+          </a>
           <div class="entry expandable">
             <span class="badge" data-icon="belt"></span>
             <div class="entry-main">
@@ -273,19 +322,16 @@ const I18N = {
               </div>
             </div>
           </div>
-          <div class="entry expandable">
-            <span class="badge" data-icon="bot"></span>
+          <a class="entry" href="project-otto.html">
+            <span class="badge"><img src="assets/otto.jpg" alt="Otto"></span>
             <div class="entry-main">
               <div class="entry-head">
                 <span class="title">Otto — the robot that dances Michael Jackson</span>
                 <span class="years">Arduino + MDF</span>
               </div>
               <div class="desc">A dancing robot built with <strong>Arduino, C++</strong> and a laser-cut MDF shell.</div>
-              <div class="detail">
-                <p>When engineering meets the King of Pop: an Otto robot dancing Michael Jackson. C++ programming, MDF shell designed and laser-cut — hands-on robotics with plenty of fun along the way.</p>
-              </div>
             </div>
-          </div>`,
+          </a>`,
       },
       studies: {
         title: 'Studies',
@@ -334,6 +380,64 @@ const I18N = {
                 <a class="visit" href="https://www.ilsc.com" target="_blank">Visit ilsc.com ↗</a>
               </div>
             </div>
+          </div>`,
+      },
+      agro: {
+        title: 'Agroforestry System',
+        sub: 'FACEPE · ETE Edson Mororó Moura · Belo Jardim, PE',
+        html: `
+          <div class="prose">
+            <h3>About the project</h3>
+            <p>In 2024, funded by <strong>FACEPE</strong> (Espaços CRIA grant), four teammates and I built from scratch a <strong>stratified agroforestry system (SAF)</strong> with <strong>soil-moisture-based automated irrigation</strong>. It was deployed at <strong>ETE Edson Mororó Moura</strong> in Belo Jardim, PE — in Pernambuco's semi-arid region, where the soil is naturally acidic and poor in organic matter and water is scarce. The system is still running.</p>
+            <p>The cultivated area is <strong>96 m²</strong> (12 m × 8 m), organized in rows and divided into five functional groups: organic matter (agave, moringa, gliricidia and sansão-do-campo), legumes (fava beans and pigeon peas), herbs (coriander and chives), fruit (pineapple) and other crops (corn). The organic matter and legume groups enrich and protect the soil while the rest produce food.</p>
+            <h3>Technology and irrigation</h3>
+            <p>Moisture sensors monitor the soil continuously, and an <strong>Arduino</strong> programmed in <strong>C++</strong> switches the pump through a <strong>relay</strong> only when moisture drops below the set threshold — preventing both waterlogging and drought. Before assembly, we simulated the circuit in <strong>Tinkercad</strong>. We also installed a water tank beside the beds with a <strong>water meter</strong> to track consumption.</p>
+            <img class="photo" src="assets/agro-field.jpg" alt="Agroforestry system beds at ETE Edson Mororó Moura, in Belo Jardim" loading="lazy">
+            <p>In practice, we faced issues like the lack of nearby outlets and poor Bluetooth signal. We started with a semi-automated solution — a smart plug controlled by phone — and later evolved to full relay automation.</p>
+            <div class="video"><iframe src="https://www.youtube.com/embed/5MC1bNQq-7g" title="Agroforestry system" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen loading="lazy"></iframe></div>
+            <h3>Soil and management</h3>
+            <p>We ran a chemical soil analysis with the <strong>IFPE - Belo Jardim campus</strong> lab. The result showed <strong>pH 5.0</strong> — acidic soil. We corrected acidity with <strong>300 g of limestone per m²</strong> and did organic fertilization with cattle manure, sawdust and organic matter produced by pruning and weeding on site, reducing reliance on chemical fertilizers. We also prepared a second sample, collected from the beds two months later, to track the soil's evolution.</p>
+            <h3>Social impact</h3>
+            <p>The first harvest — about <strong>20 kg of coriander</strong> — was shared with the school community and the <strong>Belo Jardim Elderly Home</strong>. Then came corn and cherry tomatoes, with watermelon and pineapple expected in the coming months. All produce goes to <strong>families in need in Belo Jardim</strong>. The project is aligned with SDGs 2 (Zero Hunger), 12 (Responsible Consumption and Production) and 13 (Climate Action).</p>
+            <h3>Skills developed</h3>
+            <ul>
+              <li><strong>Arduino and C++:</strong> microcontroller programming, sensor reading and automatic actuator control.</li>
+              <li><strong>Electronics and prototyping:</strong> Tinkercad simulation, circuits with relays, sensors and pump.</li>
+              <li><strong>Real-world hardware projects:</strong> adapting to field setbacks like missing power, comms failures and weather exposure.</li>
+              <li><strong>Soil chemistry:</strong> sample collection and preparation, lab report interpretation and pH correction.</li>
+              <li><strong>Environmental issues:</strong> agroforestry principles, sustainable management and water saving.</li>
+              <li><strong>Teamwork and funded-project management:</strong> executing a timeline with goals and deliverables, and presenting final results to the school community.</li>
+            </ul>
+            <h3>Conclusion</h3>
+            <p>This project showed me, hands-on, how technology can solve a real problem and bring direct benefit to a community. Watching the system run, the plants grow and food reach those who need it is one of the most memorable experiences of my education.</p>
+          </div>`,
+      },
+      otto: {
+        title: 'Otto, the Robot that Dances Michael Jackson',
+        sub: 'ETE Edson Mororó Moura · Instituto Conceição Moura',
+        html: `
+          <div class="prose">
+            <h3>About the project</h3>
+            <p><strong>Otto</strong> is a biped robot we built at <strong>ETE Edson Mororó Moura</strong>, in partnership with <strong>Instituto Conceição Moura</strong>, with one goal: make it <strong>dance Michael Jackson</strong>. It took about <strong>three months of work</strong>, in a team of three, from the first idea to a working choreography.</p>
+            <p>Mixing robotics and music is what made the project so engaging. A dancing robot demands coordination, rhythm and precision — every detail of the movement shows up in the final result.</p>
+            <h3>Challenges</h3>
+            <p>The biggest obstacle was <strong>scarce access to resources</strong>, especially for building the <strong>robot's shell</strong>. We had to improvise, adapt materials and find creative solutions to build a structure that was light, stable and able to handle the dance moves.</p>
+            <p>The hardest stage was <strong>defining every movement and angle</strong> so Otto could actually dance. Each step meant calibrating the servomotors, testing, adjusting and testing again, until the motion was fluid and the robot kept its balance. It was patient trial-and-error work — and the part I'm proudest of.</p>
+            <img class="photo" src="assets/otto-bench.jpg" alt="Otto being assembled on the workbench — MDF shell with servomotors and wiring" loading="lazy">
+            <h3>Technology</h3>
+            <p>The robot is controlled by an <strong>Arduino</strong> board, programmed in <strong>C++</strong> in the <strong>Arduino IDE</strong>. The code coordinates the servomotors that move the legs and feet, and the movement sequence was built step by step, tuning angles and timing until we reached the final choreography.</p>
+            <div class="video"><video src="assets/otto-dance.mp4" controls playsinline preload="metadata"></video></div>
+            <h3>Skills developed</h3>
+            <ul>
+              <li><strong>Arduino and C++:</strong> microcontroller programming and servomotor control in the Arduino IDE.</li>
+              <li><strong>Electronics:</strong> circuit assembly, component wiring and hardware troubleshooting.</li>
+              <li><strong>Robotics and motion:</strong> calculating and tuning angles, timing and balance to create movement sequences.</li>
+              <li><strong>Real-world hardware projects:</strong> dealing with material and time constraints and turning limitations into solutions.</li>
+              <li><strong>Problem solving and persistence:</strong> testing and adjusting until it works.</li>
+              <li><strong>Teamwork:</strong> splitting tasks and building together over three months.</li>
+            </ul>
+            <h3>Conclusion</h3>
+            <p>Despite limited resources, we reached the goal: Otto dances Michael Jackson. This project showed me that creativity and dedication make up for a lack of structure — and that it's possible to build something ambitious with very little.</p>
           </div>`,
       },
     },
@@ -775,12 +879,15 @@ if (scene) {
   setInterval(tickVan, 30000);
 
   // ── fade fluido: texto some suavemente conforme a pintura chega ──
+  // so na home — paginas de leitura ficam sempre opacas
   const pageEl = document.querySelector('.page');
-  addEventListener('scroll', () => {
-    const p = Math.min(1, scrollY / (innerHeight * .55));
-    pageEl.style.opacity = 1 - p * .78;
-    pageEl.style.transform = `translateY(${p * -22}px)`;
-  }, { passive: true });
+  if (document.body.dataset.page === 'home') {
+    addEventListener('scroll', () => {
+      const p = Math.min(1, scrollY / (innerHeight * .55));
+      pageEl.style.opacity = 1 - p * .78;
+      pageEl.style.transform = `translateY(${p * -22}px)`;
+    }, { passive: true });
+  }
 }
 
 /* ============ lightbox: clique amplia foto do mural ============ */

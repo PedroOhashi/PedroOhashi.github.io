@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pedro Ohashi — Agroflorestal</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<script>
+  (function () {
+    var saved = localStorage.getItem('theme');
+    var mode = saved;
+    if (!mode) {
+      var h = +new Intl.DateTimeFormat('en-US', { timeZone: 'America/Vancouver', hour: 'numeric', hour12: false }).format(new Date());
+      mode = (h >= 7 && h < 17) ? 'light' : (h < 20 ? 'dusk' : 'dark');
+    }
+    if (mode === 'dark' || mode === 'dusk') document.documentElement.classList.add(mode);
+  })();
+</script>
+</head>
+<body data-page="agro">
+
+<canvas id="rain"></canvas>
+
+<div class="page">
+  <div class="topbar">
+    <a class="brand" href="index.html">PO</a>
+    <div class="controls">
+      <div class="lang">
+        <button id="btn-pt" class="active" onclick="setLang('pt')">Pt</button>
+        <span class="sep">·</span>
+        <button id="btn-en" onclick="setLang('en')">En</button>
+      </div>
+      <button id="btn-theme" onclick="toggleTheme()" aria-label="theme">
+        <svg width="14" height="14" viewBox="0 0 14 14">
+          <circle cx="7" cy="7" r="6" fill="none" stroke="currentColor" stroke-width="1.4"/>
+          <path d="M7 1 A6 6 0 0 1 7 13 Z" fill="currentColor"/>
+        </svg>
+      </button>
+      <button id="btn-rain" onclick="toggleWeather()">
+        <span id="weather-label" data-i18n="rain"></span><span class="key-hint">R</span>
+      </button>
+    </div>
+  </div>
+
+  <main>
+    <a class="back" href="projects.html" data-i18n="back"></a>
+    <h1 class="page-title" id="page-title"></h1>
+    <p class="page-sub" id="page-sub"></p>
+    <div id="page-content"></div>
+  </main>
+</div>
+
+<div id="scene-slot"></div>
+
+<script src="scene.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
