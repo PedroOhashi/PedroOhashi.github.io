@@ -228,7 +228,7 @@ h1 { font-size: 26px; font-weight: 700; letter-spacing: -.02em; }
 /* bio + mural de fotos lado a lado */
 .bio-row {
   display: flex; gap: 48px; align-items: flex-start;
-  margin-bottom: 10px;
+  margin-bottom: 4px;
 }
 .bio { flex: 1; min-width: 0; max-width: 540px; }
 
