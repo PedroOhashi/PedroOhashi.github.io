@@ -186,7 +186,7 @@ body {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  margin-bottom: 36px;
+  margin-bottom: 26px;
   font-size: 13px;
 }
 .brand {
@@ -222,7 +222,7 @@ html.dark #btn-theme svg { transform: rotate(180deg); }
   border: 2px solid var(--line);
 }
 h1 { font-size: 26px; font-weight: 700; letter-spacing: -.02em; }
-.role { color: var(--muted); margin-bottom: 22px; }
+.role { color: var(--muted); margin-bottom: 17px; }
 .role .sep { margin: 0 8px; color: var(--line); }
 
 /* bio + mural de fotos lado a lado */
@@ -301,7 +301,7 @@ h1 { font-size: 26px; font-weight: 700; letter-spacing: -.02em; }
 .p3 { left: 20px;  top: 140px; transform: rotate(-4deg); }
 .p4 { right: 10px; top: 200px; transform: rotate(3.5deg); }
 .p5 { left: 40px;  top: 260px; transform: rotate(-3deg); }
-.bio p + p { margin-top: 14px; }
+.bio p + p { margin-top: 9px; }
 .bio strong { font-weight: 600; }
 .bio a { color: var(--text); text-decoration-color: var(--line); text-underline-offset: 3px; }
 .bio a:hover { text-decoration-color: var(--text); }
