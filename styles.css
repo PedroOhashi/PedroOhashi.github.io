@@ -402,11 +402,14 @@ body[data-page="ask"] .page-sub { margin-bottom: 30px; }
 
 /* ── pagina de projeto: artigo centrado (coluna estreita tipo ask) ── */
 body[data-page="agro"] main,
-body[data-page="otto"] main { max-width: 660px; margin: 0 auto; }
+body[data-page="otto"] main,
+body[data-page="esteira"] main { max-width: 660px; margin: 0 auto; }
 body[data-page="agro"] .page-title,
-body[data-page="otto"] .page-title { font-size: 28px; margin-bottom: 8px; }
+body[data-page="otto"] .page-title,
+body[data-page="esteira"] .page-title { font-size: 28px; margin-bottom: 8px; }
 body[data-page="agro"] .page-sub,
-body[data-page="otto"] .page-sub { margin-bottom: 26px; }
+body[data-page="otto"] .page-sub,
+body[data-page="esteira"] .page-sub { margin-bottom: 26px; }
 .prose h3 {
   font-size: 15px; font-weight: 600;
   margin: 26px 0 8px;

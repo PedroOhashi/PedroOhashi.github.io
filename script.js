@@ -55,19 +55,16 @@ const I18N = {
               <div class="desc">Irrigação automatizada por umidade do solo, apoiando comunidades locais.</div>
             </div>
           </a>
-          <div class="entry expandable">
-            <span class="badge" data-icon="belt"></span>
+          <a class="entry" href="project-esteira.html">
+            <span class="badge"><img src="assets/esteira.jpg" alt="Esteira seletora"></span>
             <div class="entry-main">
               <div class="entry-head">
                 <span class="title">Esteira Seletora de Materiais</span>
                 <span class="years">Caruaru, PE</span>
               </div>
               <div class="desc">Esteira com Arduino que separa materiais pela <strong>cor</strong> — Instituto Conceição Moura.</div>
-              <div class="detail">
-                <p>Desenvolvida em parceria com o <strong>Instituto Conceição Moura</strong> e apresentada no <strong>Jardim Digital</strong> e no <strong>Armazém da Criatividade</strong>, em Caruaru–PE.</p>
-              </div>
             </div>
-          </div>
+          </a>
           <a class="entry" href="project-otto.html">
             <span class="badge"><img src="assets/otto.jpg" alt="Otto"></span>
             <div class="entry-main">
@@ -156,6 +153,33 @@ const I18N = {
             </ul>
             <h3>Conclusão</h3>
             <p>Este projeto me mostrou, na prática, como a tecnologia pode resolver um problema real e gerar benefício direto para a comunidade. Ver o sistema funcionando, as plantas crescendo e o alimento chegando a quem precisa é uma das experiências mais marcantes da minha formação.</p>
+          </div>`,
+      },
+      esteira: {
+        title: 'Esteira Seletora de Materiais por Cor',
+        sub: 'Instituto Conceição Moura · Caruaru, PE',
+        html: `
+          <div class="prose">
+            <h3>Sobre o projeto</h3>
+            <p>Neste projeto, eu e mais dois integrantes desenvolvemos uma <strong>esteira seletora de materiais</strong>, capaz de <strong>identificar e diferenciar objetos pela cor</strong>. Trabalhamos juntos em todas as etapas, tanto na <strong>construção da estrutura</strong> quanto no <strong>software</strong>.</p>
+            <p>A esteira foi construída em <strong>MDF</strong>. Um <strong>sensor de cor</strong> reconhece o material que passa por ela, e um <strong>regulador de tensão</strong> permite ajustar a velocidade do transporte. Esse ajuste mostrou como a velocidade da esteira influencia a leitura do sensor e o tempo de resposta do sistema.</p>
+            <h3>Aplicação real</h3>
+            <p>A lógica do projeto é a mesma usada em linhas de produção: transportar o produto, identificá-lo e classificá-lo automaticamente. Esse tipo de sistema pode ser aplicado em <strong>grande escala</strong> por empresas com <strong>fabricação em massa</strong>, onde a triagem automática ganha em velocidade, padronização e redução de erros em relação ao trabalho manual.</p>
+            <img class="photo" src="assets/esteira-src.jpg" alt="Equipe apresentando a esteira seletora em MDF construída no projeto" loading="lazy">
+            <h3>Visão computacional</h3>
+            <p>Numa segunda etapa, começamos a evoluir o sistema para <strong>identificar defeitos em produtos com visão computacional</strong>, indo além da simples diferenciação por cor. Por falta de tempo, <strong>não conseguimos levar essa parte pronta para a apresentação</strong>. Mesmo assim, estudamos como a aplicação funciona e como integrá-la à esteira, e saí do projeto com uma base sólida para implementá-la no futuro.</p>
+            <h3>Habilidades desenvolvidas</h3>
+            <ul>
+              <li><strong>Arduino e C++:</strong> programação do microcontrolador, leitura de sensores e lógica de decisão.</li>
+              <li><strong>Sensores de cor:</strong> funcionamento, calibração e interpretação das leituras para classificar materiais.</li>
+              <li><strong>Eletrônica:</strong> ligação de componentes, uso do regulador de tensão e controle da velocidade do motor.</li>
+              <li><strong>Construção da estrutura:</strong> projeto e montagem física da esteira em MDF.</li>
+              <li><strong>Processo de fabricação:</strong> como um produto é conduzido e inspecionado em uma esteira industrial.</li>
+              <li><strong>Visão computacional (fundamentos):</strong> conceitos e planejamento da detecção de defeitos.</li>
+              <li><strong>Trabalho em equipe:</strong> divisão de tarefas entre estrutura e software em um projeto de três pessoas.</li>
+            </ul>
+            <h3>Conclusão</h3>
+            <p>Esse projeto me aproximou de como a automação funciona na indústria e me mostrou na prática a diferença entre o que se planeja e o que se entrega no prazo. A visão computacional ficou para uma próxima etapa, mas o aprendizado já está ajudando nos meus estudos de Inteligência Artificial.</p>
           </div>`,
       },
       otto: {
@@ -309,19 +333,16 @@ const I18N = {
               <div class="desc">Soil-moisture-based automated irrigation, supporting local communities.</div>
             </div>
           </a>
-          <div class="entry expandable">
-            <span class="badge" data-icon="belt"></span>
+          <a class="entry" href="project-esteira.html">
+            <span class="badge"><img src="assets/esteira.jpg" alt="Color-sorting conveyor"></span>
             <div class="entry-main">
               <div class="entry-head">
                 <span class="title">Color-Sorting Conveyor</span>
                 <span class="years">Caruaru, PE</span>
               </div>
               <div class="desc">Arduino-powered conveyor that sorts materials by <strong>color</strong> — Instituto Conceição Moura.</div>
-              <div class="detail">
-                <p>Built in partnership with <strong>Instituto Conceição Moura</strong> and showcased at <strong>Jardim Digital</strong> and <strong>Armazém da Criatividade</strong> in Caruaru, PE.</p>
-              </div>
             </div>
-          </div>
+          </a>
           <a class="entry" href="project-otto.html">
             <span class="badge"><img src="assets/otto.jpg" alt="Otto"></span>
             <div class="entry-main">
@@ -410,6 +431,33 @@ const I18N = {
             </ul>
             <h3>Conclusion</h3>
             <p>This project showed me, hands-on, how technology can solve a real problem and bring direct benefit to a community. Watching the system run, the plants grow and food reach those who need it is one of the most memorable experiences of my education.</p>
+          </div>`,
+      },
+      esteira: {
+        title: 'Color-Sorting Conveyor',
+        sub: 'Instituto Conceição Moura · Caruaru, PE',
+        html: `
+          <div class="prose">
+            <h3>About the project</h3>
+            <p>In this project, two teammates and I built a <strong>material-sorting conveyor</strong> able to <strong>identify and tell objects apart by color</strong>. We worked together on every stage — both <strong>building the structure</strong> and writing the <strong>software</strong>.</p>
+            <p>The conveyor was built out of <strong>MDF</strong>. A <strong>color sensor</strong> recognizes the material passing over it, and a <strong>voltage regulator</strong> lets you adjust the transport speed. That adjustment showed us how belt speed affects the sensor's readings and the system's response time.</p>
+            <h3>Real-world application</h3>
+            <p>The logic is the same used in production lines: transport the product, identify it and classify it automatically. This kind of system can be applied at <strong>large scale</strong> by companies with <strong>mass manufacturing</strong>, where automatic sorting beats manual work in speed, standardization and error reduction.</p>
+            <img class="photo" src="assets/esteira-src.jpg" alt="Team presenting the MDF sorting conveyor built in the project" loading="lazy">
+            <h3>Computer vision</h3>
+            <p>In a second stage, we started evolving the system to <strong>detect product defects with computer vision</strong>, going beyond simple color sorting. Due to lack of time, <strong>we couldn't bring this part ready for the presentation</strong>. Still, we studied how the application works and how to integrate it with the conveyor — and I left the project with a solid base to implement it in the future.</p>
+            <h3>Skills developed</h3>
+            <ul>
+              <li><strong>Arduino and C++:</strong> microcontroller programming, sensor reading and decision logic.</li>
+              <li><strong>Color sensors:</strong> how they work, calibration and interpreting readings to classify materials.</li>
+              <li><strong>Electronics:</strong> component wiring, voltage regulator use and motor speed control.</li>
+              <li><strong>Structure building:</strong> designing and physically assembling the MDF conveyor.</li>
+              <li><strong>Manufacturing process:</strong> how a product is carried and inspected on an industrial conveyor.</li>
+              <li><strong>Computer vision (fundamentals):</strong> concepts and planning for defect detection.</li>
+              <li><strong>Teamwork:</strong> splitting tasks between structure and software in a three-person project.</li>
+            </ul>
+            <h3>Conclusion</h3>
+            <p>This project brought me closer to how automation works in industry and showed me in practice the difference between what you plan and what you deliver on time. Computer vision was left for a next stage, but what I learned is already helping in my Artificial Intelligence studies.</p>
           </div>`,
       },
       otto: {
